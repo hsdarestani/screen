@@ -7,7 +7,10 @@ Updated: 2026-12-29
 - `fdbc6519be199a82964398b259e44488cab0f4c8` — initial persistent checkpoint.
 - `fff73959e9e57344543e5c47ddeff01f4346745d` — first product tree.
 - `6a38f56719d5899efceaa1116291d23fe84468ed` — corrected tree attempt.
-- `c40a74135d5c36e035f9492b3f808b7344d8a019` — final UTF-8 product sources and split Quran parts. This is the current verified main revision.
+- `c40a74135d5c36e035f9492b3f808b7344d8a019` — final UTF-8 product sources and split Quran parts.
+- `bd03d338a23b29828462375fbfec9b1546e6f358` — corrected Glance Compose colors.
+- `633ec73b8a14f73ee79bc165ed7f8665d557b944` — validates deployment secrets before SSH.
+- `2656886c927c099ebec173f84a142b210413f119` — deployment instructions. This is the current verified main revision.
 
 ## Completed
 
@@ -21,7 +24,7 @@ Updated: 2026-12-29
 
 ## Verification
 
-`npm test` passes 4 tests. `npm run check:native` passes 7 source checks. GitHub Actions runs `52392165564`, `52392525111` and `52393013239` completed successfully for the current implementation and its Docker build. The public domain still returns the prepared infrastructure response `screen-infrastructure-ready`, so application deployment has not been run. Protected deploy run `52393385816` stopped at upload because `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST` and `SSH_USER` were empty in the `nurscreen-production` environment. No SSH connection or VPS change occurred. Commit `pending` adds a preflight that reports missing secrets before any SSH setup. Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so Android/iOS device checks remain pending. The Glance widget color provider was corrected to use Compose `Color` in commit `bd03d338a23b29828462375fbfec9b1546e6f358`.
+`npm test` passes 4 tests. `npm run check:native` passes 7 source checks. GitHub Actions runs `52392165564`, `52392525111`, `52393013239` and `52393804887` completed successfully for the current implementation and its Docker build. The public domain still returns the prepared infrastructure response `screen-infrastructure-ready`, so application deployment has not been run. Protected deploy run `52393385816` stopped at upload because `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST` and `SSH_USER` were empty in the `nurscreen-production` environment. No SSH connection or VPS change occurred. Commit `633ec73b8a14f73ee79bc165ed7f8665d557b944` adds a preflight that reports missing secrets before any SSH setup. Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so Android/iOS device checks remain pending. The Glance widget color provider was corrected to use Compose `Color` in commit `bd03d338a23b29828462375fbfec9b1546e6f358`.
 
 ## Outstanding
 
