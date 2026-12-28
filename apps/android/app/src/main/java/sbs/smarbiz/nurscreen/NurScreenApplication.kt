@@ -1,1 +1,3 @@
-m�놩��ڝ���ڦ����j)��������ɚ����{����zͺ�����e�ƭ����,��_�W��ثy�h�
+package sbs.smarbiz.nurscreen
+import android.app.Application
+class NurScreenApplication:Application(){override fun onCreate(){super.onCreate();WorkScheduler.schedule(this)}}

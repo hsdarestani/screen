@@ -1,1 +1,25 @@
-m�놩����鮈�rܦ��,��_�W��ثy�h�
+name: NurScreen
+options:
+  bundleIdPrefix: sbs.smarbiz
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  NurScreen:
+    type: application
+    platform: iOS
+    sources: [NurScreen]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: sbs.smarbiz.nurscreen
+      INFOPLIST_KEY_CFBundleDisplayName: NūrScreen
+      INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "NūrScreen benötigt Zugriff, um dein persönliches Wallpaper-Bild in Fotos zu speichern."
+      SWIFT_VERSION: 5.0
+    dependencies: [{target: NurScreenWidget}]
+  NurScreenWidget:
+    type: app-extension
+    platform: iOS
+    sources: [NurScreenWidget, NurScreen/QuranData.swift]
+    resources: [../../packages/quran-data/parts]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: sbs.smarbiz.nurscreen.widget
+      INFOPLIST_FILE: NurScreenWidget/Info.plist
+      SWIFT_VERSION: 5.0

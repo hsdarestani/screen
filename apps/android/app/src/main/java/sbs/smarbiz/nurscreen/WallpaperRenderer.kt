@@ -1,1 +1,6 @@
-m�놩��ڝ���ڦ����j)��������ɚ����{����z�jYij��E��z����h��!~)^��b��-��
+package sbs.smarbiz.nurscreen
+import android.graphics.*
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+object WallpaperRenderer{fun render(v:QuranVerse,w:Int,h:Int,date:LocalDate=LocalDate.now()):Bitmap{val b=Bitmap.createBitmap(w.coerceAtLeast(720),h.coerceAtLeast(1280),Bitmap.Config.ARGB_8888);val c=Canvas(b);val g=LinearGradient(0f,0f,w.toFloat(),h.toFloat(),Color.rgb(12,65,56),Color.rgb(3,13,19),Shader.TileMode.CLAMP);c.drawRect(0f,0f,w.toFloat(),h.toFloat(),Paint().apply{shader=g});val p=Paint(1).apply{textAlign=Paint.Align.CENTER;color=Color.WHITE};p.textSize=w*.18f;c.drawText(java.time.LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")),w/2f,h*.16f,p);p.textSize=w*.043f;p.alpha=230;c.drawText(date.format(DateTimeFormatter.ofPattern("EEE., d. MMM",Locale.GERMAN))+"  ·  NūrScreen",w/2f,h*.205f,p);p.alpha=255;p.typeface=Typeface.DEFAULT_BOLD;p.textSize=w*.061f;val lines=v.german.split(" ").fold(mutableListOf<String>()){a,x->if(a.isEmpty()||a.last().length+x.length<24){if(a.isEmpty())a.add(x)else a[a.lastIndex]+=" $x"}else a.add(x);a};var y=h*.48f-(lines.size-1)*w*.036f;for(x in lines){c.drawText(x,w/2f,y,p);y+=w*.075f};p.color=Color.rgb(229,184,102);p.textSize=w*.043f;c.drawText("${v.surah}:${v.ayah}",w/2f,h*.62f,p);return b}}

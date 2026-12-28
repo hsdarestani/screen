@@ -1,1 +1,933 @@
-m��ZrF�z�꺶�u�Z�����꺶���Z��'6�.r��+v*�r�+
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T21:21:18.678Z",
+  "sources": {
+    "arabic": {
+      "edition": "quran-uthmani",
+      "provider": "Tanzil Project via AlQuran Cloud",
+      "url": "https://tanzil.net",
+      "license": "CC BY 3.0 with Tanzil terms of use"
+    },
+    "german": {
+      "edition": "de.bubenheim",
+      "provider": "Frank Bubenheim and Dr. Nadim Elias via QuranEnc / AlQuran Cloud",
+      "url": "https://quranenc.com",
+      "license": "QuranEnc terms and policies"
+    }
+  },
+  "surahs": [
+    {
+      "number": 1,
+      "arabicName": "سُورَةُ ٱلْفَاتِحَةِ",
+      "latinName": "Al-Faatiha",
+      "germanName": "The Opening",
+      "revelationType": "Meccan",
+      "ayahCount": 7
+    },
+    {
+      "number": 2,
+      "arabicName": "سُورَةُ البَقَرَةِ",
+      "latinName": "Al-Baqara",
+      "germanName": "The Cow",
+      "revelationType": "Medinan",
+      "ayahCount": 286
+    },
+    {
+      "number": 3,
+      "arabicName": "سُورَةُ آلِ عِمۡرَانَ",
+      "latinName": "Aal-i-Imraan",
+      "germanName": "The Family of Imraan",
+      "revelationType": "Medinan",
+      "ayahCount": 200
+    },
+    {
+      "number": 4,
+      "arabicName": "سُورَةُ النِّسَاءِ",
+      "latinName": "An-Nisaa",
+      "germanName": "The Women",
+      "revelationType": "Medinan",
+      "ayahCount": 176
+    },
+    {
+      "number": 5,
+      "arabicName": "سُورَةُ المَائـِدَةِ",
+      "latinName": "Al-Maaida",
+      "germanName": "The Table",
+      "revelationType": "Medinan",
+      "ayahCount": 120
+    },
+    {
+      "number": 6,
+      "arabicName": "سُورَةُ الأَنۡعَامِ",
+      "latinName": "Al-An'aam",
+      "germanName": "The Cattle",
+      "revelationType": "Meccan",
+      "ayahCount": 165
+    },
+    {
+      "number": 7,
+      "arabicName": "سُورَةُ الأَعۡرَافِ",
+      "latinName": "Al-A'raaf",
+      "germanName": "The Heights",
+      "revelationType": "Meccan",
+      "ayahCount": 206
+    },
+    {
+      "number": 8,
+      "arabicName": "سُورَةُ الأَنفَالِ",
+      "latinName": "Al-Anfaal",
+      "germanName": "The Spoils of War",
+      "revelationType": "Medinan",
+      "ayahCount": 75
+    },
+    {
+      "number": 9,
+      "arabicName": "سُورَةُ التَّوۡبَةِ",
+      "latinName": "At-Tawba",
+      "germanName": "The Repentance",
+      "revelationType": "Medinan",
+      "ayahCount": 129
+    },
+    {
+      "number": 10,
+      "arabicName": "سُورَةُ يُونُسَ",
+      "latinName": "Yunus",
+      "germanName": "Jonas",
+      "revelationType": "Meccan",
+      "ayahCount": 109
+    },
+    {
+      "number": 11,
+      "arabicName": "سُورَةُ هُودٍ",
+      "latinName": "Hud",
+      "germanName": "Hud",
+      "revelationType": "Meccan",
+      "ayahCount": 123
+    },
+    {
+      "number": 12,
+      "arabicName": "سُورَةُ يُوسُفَ",
+      "latinName": "Yusuf",
+      "germanName": "Joseph",
+      "revelationType": "Meccan",
+      "ayahCount": 111
+    },
+    {
+      "number": 13,
+      "arabicName": "سُورَةُ الرَّعۡدِ",
+      "latinName": "Ar-Ra'd",
+      "germanName": "The Thunder",
+      "revelationType": "Medinan",
+      "ayahCount": 43
+    },
+    {
+      "number": 14,
+      "arabicName": "سُورَةُ إِبۡرَاهِيمَ",
+      "latinName": "Ibrahim",
+      "germanName": "Abraham",
+      "revelationType": "Meccan",
+      "ayahCount": 52
+    },
+    {
+      "number": 15,
+      "arabicName": "سُورَةُ الحِجۡرِ",
+      "latinName": "Al-Hijr",
+      "germanName": "The Rock",
+      "revelationType": "Meccan",
+      "ayahCount": 99
+    },
+    {
+      "number": 16,
+      "arabicName": "سُورَةُ النَّحۡلِ",
+      "latinName": "An-Nahl",
+      "germanName": "The Bee",
+      "revelationType": "Meccan",
+      "ayahCount": 128
+    },
+    {
+      "number": 17,
+      "arabicName": "سُورَةُ الإِسۡرَاءِ",
+      "latinName": "Al-Israa",
+      "germanName": "The Night Journey",
+      "revelationType": "Meccan",
+      "ayahCount": 111
+    },
+    {
+      "number": 18,
+      "arabicName": "سُورَةُ الكَهۡفِ",
+      "latinName": "Al-Kahf",
+      "germanName": "The Cave",
+      "revelationType": "Meccan",
+      "ayahCount": 110
+    },
+    {
+      "number": 19,
+      "arabicName": "سُورَةُ مَرۡيَمَ",
+      "latinName": "Maryam",
+      "germanName": "Mary",
+      "revelationType": "Meccan",
+      "ayahCount": 98
+    },
+    {
+      "number": 20,
+      "arabicName": "سُورَةُ طه",
+      "latinName": "Taa-Haa",
+      "germanName": "Taa-Haa",
+      "revelationType": "Meccan",
+      "ayahCount": 135
+    },
+    {
+      "number": 21,
+      "arabicName": "سُورَةُ الأَنبِيَاءِ",
+      "latinName": "Al-Anbiyaa",
+      "germanName": "The Prophets",
+      "revelationType": "Meccan",
+      "ayahCount": 112
+    },
+    {
+      "number": 22,
+      "arabicName": "سُورَةُ الحَجِّ",
+      "latinName": "Al-Hajj",
+      "germanName": "The Pilgrimage",
+      "revelationType": "Medinan",
+      "ayahCount": 78
+    },
+    {
+      "number": 23,
+      "arabicName": "سُورَةُ المُؤۡمِنُونَ",
+      "latinName": "Al-Muminoon",
+      "germanName": "The Believers",
+      "revelationType": "Meccan",
+      "ayahCount": 118
+    },
+    {
+      "number": 24,
+      "arabicName": "سُورَةُ النُّورِ",
+      "latinName": "An-Noor",
+      "germanName": "The Light",
+      "revelationType": "Medinan",
+      "ayahCount": 64
+    },
+    {
+      "number": 25,
+      "arabicName": "سُورَةُ الفُرۡقَانِ",
+      "latinName": "Al-Furqaan",
+      "germanName": "The Criterion",
+      "revelationType": "Meccan",
+      "ayahCount": 77
+    },
+    {
+      "number": 26,
+      "arabicName": "سُورَةُ الشُّعَرَاءِ",
+      "latinName": "Ash-Shu'araa",
+      "germanName": "The Poets",
+      "revelationType": "Meccan",
+      "ayahCount": 227
+    },
+    {
+      "number": 27,
+      "arabicName": "سُورَةُ النَّمۡلِ",
+      "latinName": "An-Naml",
+      "germanName": "The Ant",
+      "revelationType": "Meccan",
+      "ayahCount": 93
+    },
+    {
+      "number": 28,
+      "arabicName": "سُورَةُ القَصَصِ",
+      "latinName": "Al-Qasas",
+      "germanName": "The Stories",
+      "revelationType": "Meccan",
+      "ayahCount": 88
+    },
+    {
+      "number": 29,
+      "arabicName": "سُورَةُ العَنكَبُوتِ",
+      "latinName": "Al-Ankaboot",
+      "germanName": "The Spider",
+      "revelationType": "Meccan",
+      "ayahCount": 69
+    },
+    {
+      "number": 30,
+      "arabicName": "سُورَةُ الرُّومِ",
+      "latinName": "Ar-Room",
+      "germanName": "The Romans",
+      "revelationType": "Meccan",
+      "ayahCount": 60
+    },
+    {
+      "number": 31,
+      "arabicName": "سُورَةُ لُقۡمَانَ",
+      "latinName": "Luqman",
+      "germanName": "Luqman",
+      "revelationType": "Meccan",
+      "ayahCount": 34
+    },
+    {
+      "number": 32,
+      "arabicName": "سُورَةُ السَّجۡدَةِ",
+      "latinName": "As-Sajda",
+      "germanName": "The Prostration",
+      "revelationType": "Meccan",
+      "ayahCount": 30
+    },
+    {
+      "number": 33,
+      "arabicName": "سُورَةُ الأَحۡزَابِ",
+      "latinName": "Al-Ahzaab",
+      "germanName": "The Clans",
+      "revelationType": "Medinan",
+      "ayahCount": 73
+    },
+    {
+      "number": 34,
+      "arabicName": "سُورَةُ سَبَإٍ",
+      "latinName": "Saba",
+      "germanName": "Sheba",
+      "revelationType": "Meccan",
+      "ayahCount": 54
+    },
+    {
+      "number": 35,
+      "arabicName": "سُورَةُ فَاطِرٍ",
+      "latinName": "Faatir",
+      "germanName": "The Originator",
+      "revelationType": "Meccan",
+      "ayahCount": 45
+    },
+    {
+      "number": 36,
+      "arabicName": "سُورَةُ يسٓ",
+      "latinName": "Yaseen",
+      "germanName": "Yaseen",
+      "revelationType": "Meccan",
+      "ayahCount": 83
+    },
+    {
+      "number": 37,
+      "arabicName": "سُورَةُ الصَّافَّاتِ",
+      "latinName": "As-Saaffaat",
+      "germanName": "Those drawn up in Ranks",
+      "revelationType": "Meccan",
+      "ayahCount": 182
+    },
+    {
+      "number": 38,
+      "arabicName": "سُورَةُ صٓ",
+      "latinName": "Saad",
+      "germanName": "The letter Saad",
+      "revelationType": "Meccan",
+      "ayahCount": 88
+    },
+    {
+      "number": 39,
+      "arabicName": "سُورَةُ الزُّمَرِ",
+      "latinName": "Az-Zumar",
+      "germanName": "The Groups",
+      "revelationType": "Meccan",
+      "ayahCount": 75
+    },
+    {
+      "number": 40,
+      "arabicName": "سُورَةُ غَافِرٍ",
+      "latinName": "Ghafir",
+      "germanName": "The Forgiver",
+      "revelationType": "Meccan",
+      "ayahCount": 85
+    },
+    {
+      "number": 41,
+      "arabicName": "سُورَةُ فُصِّلَتۡ",
+      "latinName": "Fussilat",
+      "germanName": "Explained in detail",
+      "revelationType": "Meccan",
+      "ayahCount": 54
+    },
+    {
+      "number": 42,
+      "arabicName": "سُورَةُ الشُّورَىٰ",
+      "latinName": "Ash-Shura",
+      "germanName": "Consultation",
+      "revelationType": "Meccan",
+      "ayahCount": 53
+    },
+    {
+      "number": 43,
+      "arabicName": "سُورَةُ الزُّخۡرُفِ",
+      "latinName": "Az-Zukhruf",
+      "germanName": "Ornaments of gold",
+      "revelationType": "Meccan",
+      "ayahCount": 89
+    },
+    {
+      "number": 44,
+      "arabicName": "سُورَةُ الدُّخَانِ",
+      "latinName": "Ad-Dukhaan",
+      "germanName": "The Smoke",
+      "revelationType": "Meccan",
+      "ayahCount": 59
+    },
+    {
+      "number": 45,
+      "arabicName": "سُورَةُ الجَاثِيَةِ",
+      "latinName": "Al-Jaathiya",
+      "germanName": "Crouching",
+      "revelationType": "Meccan",
+      "ayahCount": 37
+    },
+    {
+      "number": 46,
+      "arabicName": "سُورَةُ الأَحۡقَافِ",
+      "latinName": "Al-Ahqaf",
+      "germanName": "The Dunes",
+      "revelationType": "Meccan",
+      "ayahCount": 35
+    },
+    {
+      "number": 47,
+      "arabicName": "سُورَةُ مُحَمَّدٍ",
+      "latinName": "Muhammad",
+      "germanName": "Muhammad",
+      "revelationType": "Medinan",
+      "ayahCount": 38
+    },
+    {
+      "number": 48,
+      "arabicName": "سُورَةُ الفَتۡحِ",
+      "latinName": "Al-Fath",
+      "germanName": "The Victory",
+      "revelationType": "Medinan",
+      "ayahCount": 29
+    },
+    {
+      "number": 49,
+      "arabicName": "سُورَةُ الحُجُرَاتِ",
+      "latinName": "Al-Hujuraat",
+      "germanName": "The Inner Apartments",
+      "revelationType": "Medinan",
+      "ayahCount": 18
+    },
+    {
+      "number": 50,
+      "arabicName": "سُورَةُ قٓ",
+      "latinName": "Qaaf",
+      "germanName": "The letter Qaaf",
+      "revelationType": "Meccan",
+      "ayahCount": 45
+    },
+    {
+      "number": 51,
+      "arabicName": "سُورَةُ الذَّارِيَاتِ",
+      "latinName": "Adh-Dhaariyat",
+      "germanName": "The Winnowing Winds",
+      "revelationType": "Meccan",
+      "ayahCount": 60
+    },
+    {
+      "number": 52,
+      "arabicName": "سُورَةُ الطُّورِ",
+      "latinName": "At-Tur",
+      "germanName": "The Mount",
+      "revelationType": "Meccan",
+      "ayahCount": 49
+    },
+    {
+      "number": 53,
+      "arabicName": "سُورَةُ النَّجۡمِ",
+      "latinName": "An-Najm",
+      "germanName": "The Star",
+      "revelationType": "Meccan",
+      "ayahCount": 62
+    },
+    {
+      "number": 54,
+      "arabicName": "سُورَةُ القَمَرِ",
+      "latinName": "Al-Qamar",
+      "germanName": "The Moon",
+      "revelationType": "Meccan",
+      "ayahCount": 55
+    },
+    {
+      "number": 55,
+      "arabicName": "سُورَةُ الرَّحۡمَٰن",
+      "latinName": "Ar-Rahmaan",
+      "germanName": "The Beneficent",
+      "revelationType": "Medinan",
+      "ayahCount": 78
+    },
+    {
+      "number": 56,
+      "arabicName": "سُورَةُ الوَاقِعَةِ",
+      "latinName": "Al-Waaqia",
+      "germanName": "The Inevitable",
+      "revelationType": "Meccan",
+      "ayahCount": 96
+    },
+    {
+      "number": 57,
+      "arabicName": "سُورَةُ الحَدِيدِ",
+      "latinName": "Al-Hadid",
+      "germanName": "The Iron",
+      "revelationType": "Medinan",
+      "ayahCount": 29
+    },
+    {
+      "number": 58,
+      "arabicName": "سُورَةُ المُجَادلَةِ",
+      "latinName": "Al-Mujaadila",
+      "germanName": "The Pleading Woman",
+      "revelationType": "Medinan",
+      "ayahCount": 22
+    },
+    {
+      "number": 59,
+      "arabicName": "سُورَةُ الحَشۡرِ",
+      "latinName": "Al-Hashr",
+      "germanName": "The Exile",
+      "revelationType": "Medinan",
+      "ayahCount": 24
+    },
+    {
+      "number": 60,
+      "arabicName": "سُورَةُ المُمۡتَحنَةِ",
+      "latinName": "Al-Mumtahana",
+      "germanName": "She that is to be examined",
+      "revelationType": "Medinan",
+      "ayahCount": 13
+    },
+    {
+      "number": 61,
+      "arabicName": "سُورَةُ الصَّفِّ",
+      "latinName": "As-Saff",
+      "germanName": "The Ranks",
+      "revelationType": "Medinan",
+      "ayahCount": 14
+    },
+    {
+      "number": 62,
+      "arabicName": "سُورَةُ الجُمُعَةِ",
+      "latinName": "Al-Jumu'a",
+      "germanName": "Friday",
+      "revelationType": "Medinan",
+      "ayahCount": 11
+    },
+    {
+      "number": 63,
+      "arabicName": "سُورَةُ المُنَافِقُونَ",
+      "latinName": "Al-Munaafiqoon",
+      "germanName": "The Hypocrites",
+      "revelationType": "Medinan",
+      "ayahCount": 11
+    },
+    {
+      "number": 64,
+      "arabicName": "سُورَةُ التَّغَابُنِ",
+      "latinName": "At-Taghaabun",
+      "germanName": "Mutual Disillusion",
+      "revelationType": "Medinan",
+      "ayahCount": 18
+    },
+    {
+      "number": 65,
+      "arabicName": "سُورَةُ الطَّلَاقِ",
+      "latinName": "At-Talaaq",
+      "germanName": "Divorce",
+      "revelationType": "Medinan",
+      "ayahCount": 12
+    },
+    {
+      "number": 66,
+      "arabicName": "سُورَةُ التَّحۡرِيمِ",
+      "latinName": "At-Tahrim",
+      "germanName": "The Prohibition",
+      "revelationType": "Medinan",
+      "ayahCount": 12
+    },
+    {
+      "number": 67,
+      "arabicName": "سُورَةُ المُلۡكِ",
+      "latinName": "Al-Mulk",
+      "germanName": "The Sovereignty",
+      "revelationType": "Meccan",
+      "ayahCount": 30
+    },
+    {
+      "number": 68,
+      "arabicName": "سُورَةُ القَلَمِ",
+      "latinName": "Al-Qalam",
+      "germanName": "The Pen",
+      "revelationType": "Meccan",
+      "ayahCount": 52
+    },
+    {
+      "number": 69,
+      "arabicName": "سُورَةُ الحَاقَّةِ",
+      "latinName": "Al-Haaqqa",
+      "germanName": "The Reality",
+      "revelationType": "Meccan",
+      "ayahCount": 52
+    },
+    {
+      "number": 70,
+      "arabicName": "سُورَةُ المَعَارِجِ",
+      "latinName": "Al-Ma'aarij",
+      "germanName": "The Ascending Stairways",
+      "revelationType": "Meccan",
+      "ayahCount": 44
+    },
+    {
+      "number": 71,
+      "arabicName": "سُورَةُ نُوحٍ",
+      "latinName": "Nooh",
+      "germanName": "Noah",
+      "revelationType": "Meccan",
+      "ayahCount": 28
+    },
+    {
+      "number": 72,
+      "arabicName": "سُورَةُ الجِنِّ",
+      "latinName": "Al-Jinn",
+      "germanName": "The Jinn",
+      "revelationType": "Meccan",
+      "ayahCount": 28
+    },
+    {
+      "number": 73,
+      "arabicName": "سُورَةُ المُزَّمِّلِ",
+      "latinName": "Al-Muzzammil",
+      "germanName": "The Enshrouded One",
+      "revelationType": "Meccan",
+      "ayahCount": 20
+    },
+    {
+      "number": 74,
+      "arabicName": "سُورَةُ المُدَّثِّرِ",
+      "latinName": "Al-Muddaththir",
+      "germanName": "The Cloaked One",
+      "revelationType": "Meccan",
+      "ayahCount": 56
+    },
+    {
+      "number": 75,
+      "arabicName": "سُورَةُ القِيَامَةِ",
+      "latinName": "Al-Qiyaama",
+      "germanName": "The Resurrection",
+      "revelationType": "Meccan",
+      "ayahCount": 40
+    },
+    {
+      "number": 76,
+      "arabicName": "سُورَةُ الإِنسَانِ",
+      "latinName": "Al-Insaan",
+      "germanName": "Man",
+      "revelationType": "Medinan",
+      "ayahCount": 31
+    },
+    {
+      "number": 77,
+      "arabicName": "سُورَةُ المُرۡسَلَاتِ",
+      "latinName": "Al-Mursalaat",
+      "germanName": "The Emissaries",
+      "revelationType": "Meccan",
+      "ayahCount": 50
+    },
+    {
+      "number": 78,
+      "arabicName": "سُورَةُ النَّبَإِ",
+      "latinName": "An-Naba",
+      "germanName": "The Announcement",
+      "revelationType": "Meccan",
+      "ayahCount": 40
+    },
+    {
+      "number": 79,
+      "arabicName": "سُورَةُ النَّازِعَاتِ",
+      "latinName": "An-Naazi'aat",
+      "germanName": "Those who drag forth",
+      "revelationType": "Meccan",
+      "ayahCount": 46
+    },
+    {
+      "number": 80,
+      "arabicName": "سُورَةُ عَبَسَ",
+      "latinName": "Abasa",
+      "germanName": "He frowned",
+      "revelationType": "Meccan",
+      "ayahCount": 42
+    },
+    {
+      "number": 81,
+      "arabicName": "سُورَةُ التَّكۡوِيرِ",
+      "latinName": "At-Takwir",
+      "germanName": "The Overthrowing",
+      "revelationType": "Meccan",
+      "ayahCount": 29
+    },
+    {
+      "number": 82,
+      "arabicName": "سُورَةُ الانفِطَارِ",
+      "latinName": "Al-Infitaar",
+      "germanName": "The Cleaving",
+      "revelationType": "Meccan",
+      "ayahCount": 19
+    },
+    {
+      "number": 83,
+      "arabicName": "سُورَةُ المُطَفِّفِينَ",
+      "latinName": "Al-Mutaffifin",
+      "germanName": "Defrauding",
+      "revelationType": "Meccan",
+      "ayahCount": 36
+    },
+    {
+      "number": 84,
+      "arabicName": "سُورَةُ الانشِقَاقِ",
+      "latinName": "Al-Inshiqaaq",
+      "germanName": "The Splitting Open",
+      "revelationType": "Meccan",
+      "ayahCount": 25
+    },
+    {
+      "number": 85,
+      "arabicName": "سُورَةُ البُرُوجِ",
+      "latinName": "Al-Burooj",
+      "germanName": "The Constellations",
+      "revelationType": "Meccan",
+      "ayahCount": 22
+    },
+    {
+      "number": 86,
+      "arabicName": "سُورَةُ الطَّارِقِ",
+      "latinName": "At-Taariq",
+      "germanName": "The Morning Star",
+      "revelationType": "Meccan",
+      "ayahCount": 17
+    },
+    {
+      "number": 87,
+      "arabicName": "سُورَةُ الأَعۡلَىٰ",
+      "latinName": "Al-A'laa",
+      "germanName": "The Most High",
+      "revelationType": "Meccan",
+      "ayahCount": 19
+    },
+    {
+      "number": 88,
+      "arabicName": "سُورَةُ الغَاشِيَةِ",
+      "latinName": "Al-Ghaashiya",
+      "germanName": "The Overwhelming",
+      "revelationType": "Meccan",
+      "ayahCount": 26
+    },
+    {
+      "number": 89,
+      "arabicName": "سُورَةُ الفَجۡرِ",
+      "latinName": "Al-Fajr",
+      "germanName": "The Dawn",
+      "revelationType": "Meccan",
+      "ayahCount": 30
+    },
+    {
+      "number": 90,
+      "arabicName": "سُورَةُ البَلَدِ",
+      "latinName": "Al-Balad",
+      "germanName": "The City",
+      "revelationType": "Meccan",
+      "ayahCount": 20
+    },
+    {
+      "number": 91,
+      "arabicName": "سُورَةُ الشَّمۡسِ",
+      "latinName": "Ash-Shams",
+      "germanName": "The Sun",
+      "revelationType": "Meccan",
+      "ayahCount": 15
+    },
+    {
+      "number": 92,
+      "arabicName": "سُورَةُ اللَّيۡلِ",
+      "latinName": "Al-Lail",
+      "germanName": "The Night",
+      "revelationType": "Meccan",
+      "ayahCount": 21
+    },
+    {
+      "number": 93,
+      "arabicName": "سُورَةُ الضُّحَىٰ",
+      "latinName": "Ad-Dhuhaa",
+      "germanName": "The Morning Hours",
+      "revelationType": "Meccan",
+      "ayahCount": 11
+    },
+    {
+      "number": 94,
+      "arabicName": "سُورَةُ الشَّرۡحِ",
+      "latinName": "Ash-Sharh",
+      "germanName": "The Consolation",
+      "revelationType": "Meccan",
+      "ayahCount": 8
+    },
+    {
+      "number": 95,
+      "arabicName": "سُورَةُ التِّينِ",
+      "latinName": "At-Tin",
+      "germanName": "The Fig",
+      "revelationType": "Meccan",
+      "ayahCount": 8
+    },
+    {
+      "number": 96,
+      "arabicName": "سُورَةُ العَلَقِ",
+      "latinName": "Al-Alaq",
+      "germanName": "The Clot",
+      "revelationType": "Meccan",
+      "ayahCount": 19
+    },
+    {
+      "number": 97,
+      "arabicName": "سُورَةُ القَدۡرِ",
+      "latinName": "Al-Qadr",
+      "germanName": "The Power, Fate",
+      "revelationType": "Meccan",
+      "ayahCount": 5
+    },
+    {
+      "number": 98,
+      "arabicName": "سُورَةُ البَيِّنَةِ",
+      "latinName": "Al-Bayyina",
+      "germanName": "The Evidence",
+      "revelationType": "Medinan",
+      "ayahCount": 8
+    },
+    {
+      "number": 99,
+      "arabicName": "سُورَةُ الزَّلۡزَلَةِ",
+      "latinName": "Az-Zalzala",
+      "germanName": "The Earthquake",
+      "revelationType": "Medinan",
+      "ayahCount": 8
+    },
+    {
+      "number": 100,
+      "arabicName": "سُورَةُ العَادِيَاتِ",
+      "latinName": "Al-Aadiyaat",
+      "germanName": "The Chargers",
+      "revelationType": "Meccan",
+      "ayahCount": 11
+    },
+    {
+      "number": 101,
+      "arabicName": "سُورَةُ القَارِعَةِ",
+      "latinName": "Al-Qaari'a",
+      "germanName": "The Calamity",
+      "revelationType": "Meccan",
+      "ayahCount": 11
+    },
+    {
+      "number": 102,
+      "arabicName": "سُورَةُ التَّكَاثُرِ",
+      "latinName": "At-Takaathur",
+      "germanName": "Competition",
+      "revelationType": "Meccan",
+      "ayahCount": 8
+    },
+    {
+      "number": 103,
+      "arabicName": "سُورَةُ العَصۡرِ",
+      "latinName": "Al-Asr",
+      "germanName": "The Declining Day, Epoch",
+      "revelationType": "Meccan",
+      "ayahCount": 3
+    },
+    {
+      "number": 104,
+      "arabicName": "سُورَةُ الهُمَزَةِ",
+      "latinName": "Al-Humaza",
+      "germanName": "The Traducer",
+      "revelationType": "Meccan",
+      "ayahCount": 9
+    },
+    {
+      "number": 105,
+      "arabicName": "سُورَةُ الفِيلِ",
+      "latinName": "Al-Fil",
+      "germanName": "The Elephant",
+      "revelationType": "Meccan",
+      "ayahCount": 5
+    },
+    {
+      "number": 106,
+      "arabicName": "سُورَةُ قُرَيۡشٍ",
+      "latinName": "Quraish",
+      "germanName": "Quraysh",
+      "revelationType": "Meccan",
+      "ayahCount": 4
+    },
+    {
+      "number": 107,
+      "arabicName": "سُورَةُ المَاعُونِ",
+      "latinName": "Al-Maa'un",
+      "germanName": "Almsgiving",
+      "revelationType": "Meccan",
+      "ayahCount": 7
+    },
+    {
+      "number": 108,
+      "arabicName": "سُورَةُ الكَوۡثَرِ",
+      "latinName": "Al-Kawthar",
+      "germanName": "Abundance",
+      "revelationType": "Meccan",
+      "ayahCount": 3
+    },
+    {
+      "number": 109,
+      "arabicName": "سُورَةُ الكَافِرُونَ",
+      "latinName": "Al-Kaafiroon",
+      "germanName": "The Disbelievers",
+      "revelationType": "Meccan",
+      "ayahCount": 6
+    },
+    {
+      "number": 110,
+      "arabicName": "سُورَةُ النَّصۡرِ",
+      "latinName": "An-Nasr",
+      "germanName": "Divine Support",
+      "revelationType": "Medinan",
+      "ayahCount": 3
+    },
+    {
+      "number": 111,
+      "arabicName": "سُورَةُ المَسَدِ",
+      "latinName": "Al-Masad",
+      "germanName": "The Palm Fibre",
+      "revelationType": "Meccan",
+      "ayahCount": 5
+    },
+    {
+      "number": 112,
+      "arabicName": "سُورَةُ الإِخۡلَاصِ",
+      "latinName": "Al-Ikhlaas",
+      "germanName": "Sincerity",
+      "revelationType": "Meccan",
+      "ayahCount": 4
+    },
+    {
+      "number": 113,
+      "arabicName": "سُورَةُ الفَلَقِ",
+      "latinName": "Al-Falaq",
+      "germanName": "The Dawn",
+      "revelationType": "Meccan",
+      "ayahCount": 5
+    },
+    {
+      "number": 114,
+      "arabicName": "سُورَةُ النَّاسِ",
+      "latinName": "An-Naas",
+      "germanName": "Mankind",
+      "revelationType": "Meccan",
+      "ayahCount": 6
+    }
+  ],
+  "totalVerses": 6236
+}

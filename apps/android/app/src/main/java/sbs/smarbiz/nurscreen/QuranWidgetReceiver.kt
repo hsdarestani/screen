@@ -1,1 +1,3 @@
-m�놩��ڝ���ڦ����j)��������ɚ����{����zк��Z'`z�^q�z�-6�.r��+v*�r�+
+package sbs.smarbiz.nurscreen
+import androidx.glance.appwidget.*
+class QuranWidgetReceiver:GlanceAppWidgetReceiver(){override val glanceAppWidget=QuranWidget()}

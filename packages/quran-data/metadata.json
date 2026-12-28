@@ -1,1 +1,19 @@
-m��ZrF�z�꺶�u�Z�g�i֭j;(��,��_�W��ثy�h�
+{
+  "schemaVersion": 1,
+  "totalVerses": 6236,
+  "totalSurahs": 114,
+  "sources": {
+    "arabic": {
+      "edition": "quran-uthmani",
+      "provider": "Tanzil Project via AlQuran Cloud",
+      "url": "https://tanzil.net",
+      "license": "CC BY 3.0 with Tanzil terms of use"
+    },
+    "german": {
+      "edition": "de.bubenheim",
+      "provider": "Frank Bubenheim and Dr. Nadim Elias via QuranEnc / AlQuran Cloud",
+      "url": "https://quranenc.com",
+      "license": "QuranEnc terms and policies"
+    }
+  }
+}

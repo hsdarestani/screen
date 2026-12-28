@@ -1,1 +1,1 @@
-m�놩��ڝ���ڦ����j)���?���������Zv)��iM�˜���z�݊�����
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#071B17"><TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="NūrScreen" android:textColor="#E5B866" android:textStyle="bold" /></FrameLayout>

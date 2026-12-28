@@ -1,1 +1,3 @@
-m�놩��ڝ����z�b� ��ezKl6�.r��+v*�r�+
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+rootProject.name="NurScreen"; include(":app")

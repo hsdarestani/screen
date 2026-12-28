@@ -1,1 +1,1 @@
-m�놩��ڝ���ڦ����j)���?�i������)ߣ�6�.r��+v*�r�+
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="180dp" android:minHeight="80dp" android:minResizeWidth="120dp" android:minResizeHeight="60dp" android:initialLayout="@layout/widget_loading" android:previewLayout="@layout/widget_loading" android:description="@string/widget_description" android:widgetCategory="home_screen|keyguard" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0" />

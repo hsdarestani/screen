@@ -1,1 +1,2 @@
-m�놩����ͺ�����۫I��zp)��"~�h��!~)^��b��-��
+import SwiftUI
+@main struct NurScreenApp:App{var body:some Scene{WindowGroup{ContentView()}}}
