@@ -11,39 +11,42 @@ Updated: 2026-12-29
 - `bd03d338a23b29828462375fbfec9b1546e6f358` — corrected Glance Compose colors.
 - `633ec73b8a14f73ee79bc165ed7f8665d557b944` — validates deployment secrets before SSH.
 - `2656886c927c099ebec173f84a142b210413f119` — deployment instructions.
-- `c1fdcafd85feb9b113b204bcc9a9ab3823e71862` — latest CI verification and current verified source revision.
-- **Pending checkpoint commit** — records deployment attempt `52397278032` and current live status.
+- `c1fdcafd85feb9b113b204bcc9a9ab3823e71862` — latest CI verification.
+- `d81072843c99ac27687c19ca84415a582f4d4c7a` — deployment attempt and live-status checkpoint.
+- `c6f77df752decd771cb0ee4c9920f3b478dfa983` — aligns Android Java/Kotlin JVM targets after Publisher build failure.
 
-## Completed
+## Publisher state
 
-- Reference video analysis and official platform decision recorded in `docs/PRODUCT_ANALYSIS.md` and `docs/OFFICIAL_API_NOTES.md`.
-- Complete 6,236-ayah offline corpus fetched and split into reproducible parts. Arabic is Tanzil Uthmani. German is Bubenheim/Elyas via AlQuran Cloud. Source terms are in `packages/quran-data/LICENSES.md`.
-- German-first public web product, support pages, privacy page, licensing page and read-only verse API created in `apps/web`.
-- Android native project created with wallpaper rendering, `WallpaperManager.FLAG_LOCK`, WorkManager, boot rescheduling and Jetpack Glance keyguard/home widget.
-- iOS SwiftUI app and WidgetKit extension created with `accessoryRectangular` Lock Screen widget, Home Screen sizes, offline timeline and supported wallpaper export.
-- Isolated Docker deployment, conservative resource limits, manual protected deployment workflow and Caddy fragment created.
-- Automated data, API and native source checks created.
+- Publisher application created without duplicating store records: app ID `7`, name `NūrScreen`, repository `https://github.com/hsdarestani/screen`, package/bundle `sbs.smarbiz.nurscreen`, framework Native.
+- Publisher sync repository job `1894` succeeded.
+- Publisher sync store status job `1895` succeeded.
+- Store sync result confirms Apple app `NürScreen`, SKU `nurscreen`, bundle ID `sbs.smarbiz.nurscreen`, locale `de-DE`. Google review count returned 0. No duplicate store app was created.
+- Release `96`, version `1.0.0`, build `1`, source commit `c1fdcafd85feb9b113b204bcc9a9ab3823e71862`.
+- German localization `de-DE` was added. Store readiness improved to 12 passed, 2 warnings and 4 errors. Remaining errors include missing icons, screenshots and successful builds.
+- Publisher build config was corrected to `cd apps/android && gradle bundleRelease` with artifact glob `apps/android/app/build/outputs/bundle/release/*.aab`.
+- Initial Android job `1896` failed because Publisher's default command incorrectly assumed `android/gradlew`.
+- Corrected Android job `1898` reached Gradle but failed at Kotlin compilation due JVM target mismatch. The source fix is committed in `c6f77df752decd771cb0ee4c9920f3b478dfa983` and must be synced before retrying.
+- iOS job `1897` remains queued. Build agents page currently shows all Linux and macOS agents offline.
 
 ## Verification
 
 - `npm test` passes 4 tests.
 - `npm run check:native` passes 7 source checks.
-- CI run `52394196547` completed successfully for revision `c1fdcafd85feb9b113b204bcc9a9ab3823e71862`.
-- Deployment run `52397278032` was manually dispatched for revision `c1fdcafd85feb9b113b204bcc9a9ab3823e71862` on 2026-12-29. It failed at **Validate deployment secrets** because all four protected environment secrets were empty: `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_USER`. SSH was never attempted, source was not uploaded, Docker was not run, and active services were not changed.
+- CI run `52394196547` completed successfully for `c1fdcafd85feb9b113b204bcc9a9ab3823e71862`.
+- Deployment run `52397278032` failed at protected secret validation because `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_USER` are empty. No SSH or VPS changes occurred.
 - Live `https://quran.smarbiz.sbs/healthz` still returns `screen-infrastructure-ready`.
 - Live `https://quran.smarbiz.sbs/support` still returns `Screen infrastructure reserved; application not deployed.`
-- Browser access to `https://publisher.smarbiz.sbs` reached the Publisher sign-in page. Publisher app/release records and store-console records remain unverified in this session.
-- Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so Android/iOS device checks remain pending.
+- Android and iOS device acceptance remains pending.
 
 ## Outstanding
 
-1. Configure the protected GitHub environment `nurscreen-production` with the authorized Publisher VPS SSH helper values, then rerun `.github/workflows/deploy.yml` for `c1fdcafd85feb9b113b204bcc9a9ab3823e71862`.
-2. Verify public `/healthz`, `/support`, `/privacy`, `/licenses`, `/api/verses` and `/api/surahs` after deployment.
-3. Run Android Gradle build and real-device or supported-emulator acceptance.
-4. Generate the iOS Xcode project on macOS, build/sign it and perform real-device acceptance on iOS 17+.
-5. In Publisher, verify existing Android/iOS app records, configure signing and build agents, create signed artifacts, upload authentic screenshots and German store metadata, then submit to Google Play and App Store Connect. Do not create duplicates.
-6. Record exact Publisher app/release/job IDs, build numbers, CI/deployment runs and actual store submission states here.
+1. Configure the four protected GitHub environment secrets with the authorized Publisher VPS SSH helper values, then rerun the deployment workflow.
+2. Sync Publisher repository again so it sees commit `c6f77df752decd771cb0ee4c9920f3b478dfa983`, then retry Android build `1898`.
+3. Bring an authorized Linux build agent online for Android and an authorized macOS/Xcode agent online for iOS. Retry iOS job `1897`.
+4. Upload original app icon and authentic Android/iOS screenshots. Do not fabricate screenshots.
+5. Re-run readiness, upload signed artifacts, then submit to Google Play and App Store Connect. Record exact submission IDs and status.
+6. Verify all public web routes after deployment and perform real-device or supported-emulator acceptance.
 
 ## Exact continuation
 
-Start at the repository root, run `npm test && npm run check:native`, then configure the protected deployment secrets through the existing authorized Publisher production environment and rerun the deployment. Do not repeat infrastructure provisioning. Preserve Publisher, TaskService, SadiQ and active Caddy routes. Never expose SSH credentials in chat or commits.
+Sync repository in Publisher, retry Android build, bring build agents online, retry iOS build, then continue with assets and submissions. Separately configure the protected deployment secrets and rerun `.github/workflows/deploy.yml`. Preserve Publisher, TaskService, SadiQ and active Caddy routes. Never expose SSH credentials in chat or commits.
