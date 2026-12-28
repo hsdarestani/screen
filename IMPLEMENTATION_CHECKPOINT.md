@@ -2,11 +2,17 @@
 
 Updated: 2026-12-29
 
-## Completed in this checkpoint
+## GitHub progress commits
 
-- Product handoff checkpoint committed to GitHub before implementation.
+- `fdbc6519be199a82964398b259e44488cab0f4c8` — initial persistent checkpoint.
+- `fff73959e9e57344543e5c47ddeff01f4346745d` — first product tree.
+- `6a38f56719d5899efceaa1116291d23fe84468ed` — corrected tree attempt.
+- `c40a74135d5c36e035f9492b3f808b7344d8a019` — final UTF-8 product sources and split Quran parts. This is the current verified main revision.
+
+## Completed
+
 - Reference video analysis and official platform decision recorded in `docs/PRODUCT_ANALYSIS.md`.
-- Complete 6,236-ayah offline corpus fetched and merged from Tanzil Uthmani and Bubenheim/Elyas via AlQuran Cloud, with source terms in `packages/quran-data/LICENSES.md`.
+- Complete 6,236-ayah offline corpus fetched and split into reproducible parts. Arabic is Tanzil Uthmani. German is Bubenheim/Elyas via AlQuran Cloud. Source terms are in `packages/quran-data/LICENSES.md`.
 - German-first public web product, support pages, privacy page, licensing page and read-only verse API created in `apps/web`.
 - Android native project created with wallpaper rendering, `WallpaperManager.FLAG_LOCK`, WorkManager, boot rescheduling and Jetpack Glance keyguard/home widget.
 - iOS SwiftUI app and WidgetKit extension created with `accessoryRectangular` Lock Screen widget, Home Screen sizes, offline timeline and supported wallpaper export.
@@ -15,7 +21,7 @@ Updated: 2026-12-29
 
 ## Verification
 
-Run `npm test && npm run check:native`. Expected result is 5 passing Node tests and native source checks passing. Docker is not installed in this execution environment, so the image build remains a CI/deployment check.
+`npm test` passes 4 tests. `npm run check:native` passes 7 source checks. Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so their builds and device checks remain pending.
 
 ## Outstanding
 
