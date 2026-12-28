@@ -11,7 +11,7 @@ Updated: 2026-12-29
 
 ## Completed
 
-- Reference video analysis and official platform decision recorded in `docs/PRODUCT_ANALYSIS.md`.
+- Reference video analysis and official platform decision recorded in `docs/PRODUCT_ANALYSIS.md` and `docs/OFFICIAL_API_NOTES.md`.
 - Complete 6,236-ayah offline corpus fetched and split into reproducible parts. Arabic is Tanzil Uthmani. German is Bubenheim/Elyas via AlQuran Cloud. Source terms are in `packages/quran-data/LICENSES.md`.
 - German-first public web product, support pages, privacy page, licensing page and read-only verse API created in `apps/web`.
 - Android native project created with wallpaper rendering, `WallpaperManager.FLAG_LOCK`, WorkManager, boot rescheduling and Jetpack Glance keyguard/home widget.
@@ -21,7 +21,7 @@ Updated: 2026-12-29
 
 ## Verification
 
-`npm test` passes 4 tests. `npm run check:native` passes 7 source checks. Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so their builds and device checks remain pending.
+`npm test` passes 4 tests. `npm run check:native` passes 7 source checks. GitHub Actions run `52392165564` completed successfully for the current implementation and its Docker build. Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so Android/iOS device checks remain pending.
 
 ## Outstanding
 
