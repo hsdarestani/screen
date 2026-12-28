@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+build/
+dist/
+coverage/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.p8
+*.cer
+apps/android/.gradle/
+apps/android/build/
+apps/android/app/build/
+apps/ios/build/

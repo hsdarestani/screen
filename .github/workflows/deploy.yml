@@ -1,0 +1,28 @@
+name: NūrScreen production deployment
+on:
+  workflow_dispatch:
+    inputs:
+      revision: {description: "Commit to deploy", required: true, default: "main"}
+permissions: {contents: read}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: nurscreen-production
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ inputs.revision }}'}
+      - name: Configure SSH
+        env: {SSH_PRIVATE_KEY: '${{ secrets.SSH_PRIVATE_KEY }}', SSH_KNOWN_HOSTS: '${{ secrets.SSH_KNOWN_HOSTS }}'}
+        run: |-
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Upload source to isolated directory
+        env: {SSH_HOST: '${{ secrets.SSH_HOST }}', SSH_USER: '${{ secrets.SSH_USER }}'}
+        run: rsync -az --delete --exclude .git ./ "$SSH_USER@$SSH_HOST:/opt/screen/"
+      - name: Build and verify isolated service
+        env: {SSH_HOST: '${{ secrets.SSH_HOST }}', SSH_USER: '${{ secrets.SSH_USER }}'}
+        run: ssh "$SSH_USER@$SSH_HOST" 'cd /opt/screen && ./deploy/install.sh'
+      - name: Verify public HTTPS
+        run: curl --fail --silent --show-error https://quran.smarbiz.sbs/healthz

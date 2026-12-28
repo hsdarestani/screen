@@ -1,0 +1,9 @@
+{
+  "name": "nur-screen",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NūrScreen Quran verse lock-screen application",
+  "type": "module",
+  "scripts": {"build:data":"node scripts/build-quran-data.mjs","test":"node --test","start:web":"node apps/web/src/server.mjs","check:native":"node scripts/check-native.mjs"},
+  "engines": {"node": ">=20"}
+}
