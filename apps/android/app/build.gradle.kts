@@ -1,6 +1,38 @@
+import java.util.Properties
+
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
-android { namespace="sbs.smarbiz.nurscreen"; compileSdk=35
- defaultConfig { applicationId="sbs.smarbiz.nurscreen"; minSdk=26; targetSdk=35; versionCode=1; versionName="0.1.0" }
+
+val publisherKeyPropertiesFile = rootProject.file("../../android/key.properties")
+val publisherKeyProperties = Properties()
+if (publisherKeyPropertiesFile.isFile) {
+    publisherKeyPropertiesFile.inputStream().use(publisherKeyProperties::load)
+}
+
+android {
+ namespace="sbs.smarbiz.nurscreen"
+ compileSdk=35
+ defaultConfig {
+   applicationId="sbs.smarbiz.nurscreen"
+   minSdk=26
+   targetSdk=35
+   versionCode=(System.getenv("APP_BUILD_NUMBER") ?: "1").toInt()
+   versionName=System.getenv("APP_VERSION_NAME") ?: "0.1.0"
+ }
+ signingConfigs {
+   create("release") {
+     if (publisherKeyPropertiesFile.isFile) {
+       storeFile=rootProject.file("../../android/upload-keystore.jks")
+       storePassword=publisherKeyProperties.getProperty("storePassword")
+       keyPassword=publisherKeyProperties.getProperty("keyPassword")
+       keyAlias=publisherKeyProperties.getProperty("keyAlias")
+     }
+   }
+ }
+ buildTypes {
+   release {
+     signingConfig=signingConfigs.getByName("release")
+   }
+ }
  compileOptions { sourceCompatibility=JavaVersion.VERSION_21; targetCompatibility=JavaVersion.VERSION_21 }
  buildFeatures { compose=true }
  packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
