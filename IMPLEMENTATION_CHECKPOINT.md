@@ -16,7 +16,8 @@ Updated: 2026-12-29
 - `c6f77df752decd771cb0ee4c9920f3b478dfa983` — aligns Android Java/Kotlin JVM targets after Publisher build failure.
 - `4e9445688deeef25f575000635654b8bbd05683c` — repairs malformed Android Compose activity after Publisher compilation errors.
 - `ea9753e97ff0215095f209e58e7547d64f7a1cbf` — fixes the Compose `Modifier` import exposed by Publisher build.
-- `[pending]` — this checkpoint update records Publisher release 99 build findings.
+- `519ca231b7ec8801a0c4b63f19e11d33926f87a0` — records Publisher release 99 build findings.
+- `a894d47571f3f0be080e8b4c800ab788e0038767` — applies Publisher's injected Android upload key to the native Gradle release bundle and uses Publisher version/build environment values.
 
 ## Publisher state
 
@@ -25,10 +26,11 @@ Updated: 2026-12-29
 - Publisher sync store status job `1895` succeeded.
 - Store sync result confirms Apple app `NürScreen`, SKU `nurscreen`, bundle ID `sbs.smarbiz.nurscreen`, locale `de-DE`. Google review count returned 0. No duplicate store app was created.
 - Release `99`, version `1.0.3`, build `4`, source commit `ea9753e97ff0215095f209e58e7547d64f7a1cbf` is the active release. No new release was created.
-- Android job `1906` succeeded. Gradle ran `:app:signReleaseBundle`, and Publisher stored an AAB artifact at `/media/builds/2026/12/app-release_RmPayvN.aab` (7.7 MB). The job log then ran `jarsigner -verify` and printed `no manifest` / `jar is unsigned`. This is an AAB-container verification mismatch, so the stored artifact must be verified through Publisher's artifact/package checks before any rebuild.
-- iOS job `1907` failed before compilation because release build configuration lacked `build_config.ios_command` and `ios_artifact`. The native project is XcodeGen-based at `apps/ios/project.yml`, with app bundle `sbs.smarbiz.nurscreen` and WidgetKit bundle `sbs.smarbiz.nurscreen.widget`. Publisher app build configuration is being extended with an archive/export command and IPA artifact glob.
+- Android job `1906` succeeded and stored a 7.7 MB AAB. Direct inspection of the stored artifact verified ZIP structure and package identity `sbs.smarbiz.nurscreen`. Publisher Result recorded artifact SHA-256 `e765b012e2f2e4a7ebba03da255ac0be3c8635bd92298184b3e3432c3b98e1d9` and upload certificate SHA-256 `4D:A8:ED:07:94:0A:09:9D:CF:BD:58:69:EE:95:FB:98:05:51:DE:52:83:EB:E8:F3:33:8E:C7:C9:15:BF:F5:8A`. The artifact contained no META-INF JAR signature because the injected Publisher key was written under `/android` while the project did not configure that key. The source fix is committed in `a894d47571f3f0be080e8b4c800ab788e0038767`. Job `1906` must be rebuilt from this commit before Google submission.
+- Publisher app build configuration now includes the native XcodeGen archive/export command and IPA glob. iOS job `1908` is queued for A+ Cloud Mac · GitHub Actions.
+- Deployment workflow run `52407954421` is queued for the same implementation release and must be monitored for protected-secret validation.
 - German localization `de-DE` is present. Current release readiness has 13 passed, 2 warnings and 3 errors. Remaining errors include missing icons, screenshots and successful iOS build.
-- Android build config is `cd apps/android && gradle bundleRelease` with artifact glob `apps/android/app/build/outputs/bundle/release/*.aab`.
+- Android build config remains `cd apps/android && gradle bundleRelease` with artifact glob `apps/android/app/build/outputs/bundle/release/*.aab`.
 
 ## Verification
 
@@ -42,14 +44,14 @@ Updated: 2026-12-29
 
 ## Outstanding
 
-1. Save the native iOS archive/export configuration in Publisher app 7, build release 99, and verify a signed IPA plus both bundle identities.
-2. Verify the stored Android AAB with Publisher's artifact/package/signature checks. Rebuild only if invalid.
+1. Rebuild Android release 99 from `a894d47571f3f0be080e8b4c800ab788e0038767` and verify AAB META-INF signature, certificate and package identity.
+2. Complete queued iOS job `1908` and verify signed IPA plus app and WidgetKit bundle identities.
 3. Upload original app icons and authentic Android/iOS screenshots. Do not fabricate screenshots.
 4. Perform supported emulator or real-device acceptance for Android and iOS.
-5. Configure the four protected GitHub environment secrets with the authorized Publisher VPS SSH helper values, then rerun deployment workflow `52397278032` or a new run for the same implementation revision.
+5. Monitor deployment run `52407954421`. If protected secrets remain empty, configure them with the authorized Publisher VPS SSH helper values, then rerun the workflow.
 6. Re-run readiness, upload signed artifacts, then submit to Google Play and App Store Connect. Record exact submission IDs and status.
 7. Verify all public web routes after deployment.
 
 ## Exact continuation
 
-Keep release `99` and source revision `ea9753e97ff0215095f209e58e7547d64f7a1cbf`. Save `build_config.ios_command` and `build_config.ios_artifact` in Publisher app `7`, run the existing iOS build action, and inspect job `1907` replacement result. Inspect the stored Android artifact from job `1906` in Publisher before rebuilding. Separately configure the protected deployment secrets and rerun `.github/workflows/deploy.yml`. Preserve Publisher, TaskService, SadiQ and active Caddy routes. Never expose SSH credentials in chat or commits.
+Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038767` for the Android rebuild. Do not create a new release. Inspect job `1908` and the deployment run `52407954421` while they execute. Preserve Publisher, TaskService, SadiQ and active Caddy routes. Never expose SSH credentials in chat or commits.
