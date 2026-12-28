@@ -21,7 +21,7 @@ Updated: 2026-12-29
 
 ## Verification
 
-`npm test` passes 4 tests. `npm run check:native` passes 7 source checks. GitHub Actions runs `52392165564` and `52392525111` completed successfully for the current implementation and its Docker build. The public domain still returns the prepared infrastructure response `screen-infrastructure-ready`, so application deployment has not been run. Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so Android/iOS device checks remain pending.
+`npm test` passes 4 tests. `npm run check:native` passes 7 source checks. GitHub Actions runs `52392165564`, `52392525111` and `52393013239` completed successfully for the current implementation and its Docker build. The public domain still returns the prepared infrastructure response `screen-infrastructure-ready`, so application deployment has not been run. Docker, Android Gradle and Xcode are unavailable in this Linux execution environment, so Android/iOS device checks remain pending. The Glance widget color provider was corrected to use Compose `Color` in commit `bd03d338a23b29828462375fbfec9b1546e6f358`.
 
 ## Outstanding
 
