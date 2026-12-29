@@ -30,3 +30,8 @@
 - Stored two unedited 1080x1920 de-DE phone screenshots on Publisher app 7. phone.png SHA-256 3aa2db2b1319ee56e3fd86cccd0c3a6515d264f2fe3a4b5d89ccfb38b5ebc436 and action.png 0da4e238ede6a315f6178516c36995ac3dbbb01b10923c1ff19a926dcd6fa910 show the same verse before and after the wallpaper action. Approved 1024x500 feature.png 955aa35f45e3f6e68394a9998fba47bbff91bfb89830f66499e777785a46996c uploaded and verified with both icons. Source app unchanged since signed 1921.
 - Automatic approval review blocked Upload & submit Google before job creation. Owner will complete Data Safety and audience selection in Play Console. Verify completion before submitting. No Google receipt or store review.
 - Publisher configuration now pins 6e57933d7fe8ed9654be009bd89fb10fb735cf08 for the next iOS build. Simulator 52584143046 job 162708498890 waiting. Do not retry until job 1922 terminates.
+
+## Widget archive retry
+
+- Publisher 1922 failed exit 65 despite the Cloud Mac workflow returning success. Full log job 162705989885 confirms NurScreenWidget.swift:6:8 protocol conformance and :6:249 wrong return type. No IPA.
+- Only after this failure, started Publisher 1923 with corrected 6e57933d7fe8ed9654be009bd89fb10fb735cf08 on release 99. Cloud Mac 52585610523 job 162713589823. Verify Publisher result and artifact separately from agent exit.
