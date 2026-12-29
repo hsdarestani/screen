@@ -23,3 +23,10 @@
 
 - Publisher mobile test 52576578270 job 162682235098 (recovery-mobile-test) used Gradle 9.9.3 from /home/runner/work/publisher/publisher/source without settings and exited 1. The checked-in apps/android/gradlew is the branch's preferred entry, and the default runner uses the tested root launcher.
 - iOS simulator 162702012000 failed exit 65 at NurScreenWidget.swift:6 after passing the decimal literals. Widget.body must return some WidgetConfiguration. Keep WidgetBundle.body returning some Widget. Added iOS 17 widget container background.
+
+## Android store assets
+
+- 52583427291 captured a Pixel Launcher ANR (artifact 18171806069), not an app crash. fbc18785618cbd2a07e1906944f9a0300d21b598 waits for the real controls. Run 52584336281 job 162709173013 passed, artifact 18172017776, airplane mode, empty crash buffer. Wallpaper action succeeded. Large default Pixel clock overlaps wallpaper text, so the lock capture was excluded from store assets.
+- Stored two unedited 1080x1920 de-DE phone screenshots on Publisher app 7. phone.png SHA-256 3aa2db2b1319ee56e3fd86cccd0c3a6515d264f2fe3a4b5d89ccfb38b5ebc436 and action.png 0da4e238ede6a315f6178516c36995ac3dbbb01b10923c1ff19a926dcd6fa910 show the same verse before and after the wallpaper action. Approved 1024x500 feature.png 955aa35f45e3f6e68394a9998fba47bbff91bfb89830f66499e777785a46996c uploaded and verified with both icons. Source app unchanged since signed 1921.
+- Automatic approval review blocked Upload & submit Google before job creation. Owner will complete Data Safety and audience selection in Play Console. Verify completion before submitting. No Google receipt or store review.
+- Publisher configuration now pins 6e57933d7fe8ed9654be009bd89fb10fb735cf08 for the next iOS build. Simulator 52584143046 job 162708498890 waiting. Do not retry until job 1922 terminates.
