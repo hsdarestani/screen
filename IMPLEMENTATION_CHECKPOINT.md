@@ -124,3 +124,11 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - Publisher job `1916` is queued for release 99 after saving the XcodeGen fallback. It still uses source revision `a894d47571f3f0be080e8b4c800ab788e0038767` and the two required iOS bundle identifiers.
 - Job URL: `https://publisher.smarbiz.sbs/apps/jobs/1916/`.
 - The current long-running operation is job 1916. Verify Cloud Mac execution, signed IPA output, both app and WidgetKit bundle IDs, and artifact metadata before store actions.
+
+## iOS build 1916 signing configuration failure — 2026-12-29
+
+- Publisher job `1916` reached the Cloud Mac and completed the XcodeGen fallback, but archive signing failed because both generated targets lacked `DEVELOPMENT_TEAM`.
+- Exact Xcode errors were `Signing for "NurScreenWidget" requires a development team` and `Signing for "NurScreen" requires a development team`. No IPA was produced.
+- The connected Apple account exposes Team ID `884MVA2MD5`. The durable source fix adds `DEVELOPMENT_TEAM: 884MVA2MD5` to both targets in `apps/ios/project.yml`.
+- Source fix commit: `3d642f7fdb41b3fccb9bc7df320890820545951e`.
+- The next iOS build must use source revision `3d642f7fdb41b3fccb9bc7df320890820545951e` on existing release `99`. Do not create a new release.
