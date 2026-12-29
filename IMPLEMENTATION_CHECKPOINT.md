@@ -73,3 +73,11 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - Publisher deployment workflow run `52507022003` completed successfully from commit `a11ec4842d2d0814ea0be4c754a6e4236859a625`. The new iOS signing provisioning code is deployed through the existing protected Publisher infrastructure.
 - Publisher release orchestration run `52507021908` is still in progress. Its final Apple/Google outcomes must be recorded when available.
 - The next long-running operation is an iOS build retry on existing release `99`, after confirming the release source uses implementation revision `a894d47571f3f0be080e8b4c800ab788e0038767`.
+
+
+## iOS build retry started — 2026-12-29
+
+- Release 99 source commit was corrected in Publisher admin to `a894d47571f3f0be080e8b4c800ab788e0038767`, preserving version 1.0.3 build 4 and the existing release ID.
+- Publisher iOS build job `1914` was queued from release 99 after deployment run `52507022003` succeeded. The build is configured to provision and sign both `sbs.smarbiz.nurscreen` and `sbs.smarbiz.nurscreen.widget` through the new Publisher signing bundle endpoint.
+- Job URL: `https://publisher.smarbiz.sbs/apps/jobs/1914/`.
+- This job is the current long-running operation. Its final artifact and signing output must be verified before upload or submission.
