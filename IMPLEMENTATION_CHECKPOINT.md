@@ -37,6 +37,12 @@ Updated: 2026-12-29
 - Android job 1909 is verified successful from implementation revision `a894d47571f3f0be080e8b4c800ab788e0038767`. Publisher's execution log shows the exact checkout, Gradle `signReleaseBundle`, package `sbs.smarbiz.nurscreen`, and signed AAB upload. The `jarsigner` warnings are container/JarInputStream warnings for Android App Bundle entries. Publisher reports the AAB as a signed artifact and stores the upload certificate fingerprint `4D:A8:ED:07:94:0A:09:9D:CF:BD:58:69:EE:95:FB:98:05:51:DE:52:83:EB:E8:F3:33:8E:C7:C9:15:BF:F5:8A`.
 - iOS job 1908 remains failed before compilation with `ios_signing_not_configured`. The next operation is a Publisher-side idempotent provisioning fix for the app and WidgetKit bundle identifiers, followed by a new iOS build attempt on release 99.
 
+## Publisher signing recovery — 2026-12-29
+
+- Publisher signing fix committed as `a11ec4842d2d0814ea0be4c754a6e4236859a625` in `hsdarestani/publisher`. It makes iOS signing provisioning idempotent for the NūrScreen app and WidgetKit bundle, using the existing Apple Store account and Publisher-managed Apple Distribution certificate/profile flow. No signing secrets were written to source.
+- Publisher deployment workflow run `52507022003` and release orchestration run `52507021908` were triggered by that commit and are queued. They must be verified before relying on the new signing endpoint.
+- The next long-running operation is retrying iOS build on existing release `99` after deployment health is confirmed. No new release will be created.
+
 ## Verification
 
 - `npm test` passes 4 tests.
