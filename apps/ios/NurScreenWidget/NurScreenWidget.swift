@@ -5,4 +5,4 @@ struct Provider:TimelineProvider{func placeholder(in c:Context)->VerseEntry{Vers
 struct WidgetView:View{@Environment(\.widgetFamily)var family;let e:VerseEntry;var body:some View{ZStack{ContainerRelativeShape().fill(.black);VStack(alignment:.leading,spacing:4){HStack{Text("ن").foregroundStyle(Color.nurGold);Text("NūrScreen").font(.caption.weight(.bold)).foregroundStyle(.white)};Text(e.verse.german).font(family == .accessoryRectangular ? .caption : .headline.weight(.semibold)).foregroundStyle(.white).lineLimit(3);Text(e.reference).font(.caption2.weight(.bold)).foregroundStyle(Color.nurGold)}.padding(10)}}}
 struct NurScreenWidget:Widget{let kind="NurScreenWidget";var body:some Widget{StaticConfiguration(kind:kind,provider:Provider()){e in WidgetView(e:e)}.configurationDisplayName("NūrScreen").description("Ein Quran-Vers auf deinem Sperrbildschirm.").supportedFamilies([.accessoryRectangular,.systemSmall,.systemMedium])}}
 @main struct NurScreenWidgetBundle:WidgetBundle{var body:some Widget{NurScreenWidget()}}
-extension Color{static let nurGold=Color(red:.898,green:.722,blue:.4)}
+extension Color{static let nurGold=Color(red:0.898,green:0.722,blue:0.4)}
