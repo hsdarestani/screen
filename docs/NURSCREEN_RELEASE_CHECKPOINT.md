@@ -150,3 +150,11 @@
 - The previous stalled simulator run `52608212109` was cancelled; it did not create or upload any screenshots.
 - Publisher Apple submission guard workflow is present at `.github/workflows/nurscreen-release-99-submit-apple.yml`; its first guard run `52613905919` correctly stopped before enqueue because the German App Store metadata and authentic screenshots had not yet been created. It did not submit or create a duplicate review.
 - Publisher store compliance now has evidence-based NūrScreen declarations: no non-exempt encryption (offline SwiftUI/WidgetKit/UIKit/Foundation/Photos app, no networking or crypto dependency) and third-party content used (licensed Tanzil Quran text and Bubenheim/Elyas German translation).
+
+
+## 2026-12-29 21:16 UTC — simulator capture moved to Apple Silicon retry
+
+- Intel simulator screenshot run `52613105626` / job `162808158265` was cancelled after the simulator boot/capture step made no progress for over ten minutes. It did not reach screenshot transfer or metadata writes; no App Store screenshot asset was created.
+- The next retry uses the supported GitHub-hosted Apple Silicon label `macos-26`, prefers the smaller iPhone 15 Pro Max and iPad A16 / 11-inch simulator devices, and enforces 300-second simulator boot timeouts. Device display types are selected from the actual simulator model, including iPhone 6.9-inch versus 6.7-inch and iPad 11-inch versus 13-inch.
+- Latest screenshot workflow run `52615556573` is queued for the Apple Silicon runner. The only other active workflow at that moment is the unrelated A+ Studio release run `52614109232`; no unrelated workflow was changed.
+- No iOS rebuild or IPA replacement occurred. Existing verified IPA Build 190 and Apple processing state VALID remain intact.
