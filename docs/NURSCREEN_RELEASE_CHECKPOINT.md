@@ -158,3 +158,10 @@
 - The next retry uses the supported GitHub-hosted Apple Silicon label `macos-26`, prefers the smaller iPhone 15 Pro Max and iPad A16 / 11-inch simulator devices, and enforces 300-second simulator boot timeouts. Device display types are selected from the actual simulator model, including iPhone 6.9-inch versus 6.7-inch and iPad 11-inch versus 13-inch.
 - Latest screenshot workflow run `52615556573` is queued for the Apple Silicon runner. The only other active workflow at that moment is the unrelated A+ Studio release run `52614109232`; no unrelated workflow was changed.
 - No iOS rebuild or IPA replacement occurred. Existing verified IPA Build 190 and Apple processing state VALID remain intact.
+
+
+### Correction to simulator-capture diagnosis (2026-12-29 21:21 UTC)
+
+- The cancelled Intel screenshot run `52613105626` was slow, not stalled at the iPhone stage: logs show iPhone 17 Pro Max booted, the app installed/launched, and an authentic iPhone screenshot was captured. The workflow was cancelled after it began booting iPad Air 13-inch (M4); that screenshot was not completed and neither image was transferred to Publisher.
+- The next retry uses iPhone 15 Pro Max and iPad A16/11-inch devices, but first-boot on the earlier iPhone took about 6–7 minutes. Therefore the boot timeout was raised from 300 to 600 seconds and job timeout to 60 minutes to allow both authentic captures to complete.
+- New retry run `52616499188` replaces `52616236156`; only the new run should continue.
