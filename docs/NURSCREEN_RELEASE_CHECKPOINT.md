@@ -20,3 +20,6 @@
 - dee18a0d4826b49a7ecbc9e58d81358a405c5078 adds manual ExportOptions, profile mapping and archive checks. Publisher app 7 iOS command pins this SHA and reapplies Publisher's signing hook after checkout. Job 1922 queued on release 99, Cloud Mac 52583420579 job 162705989885. IPA glob apps/ios/build/export/*.ipa. No Android rebuild.
 - 8b76efd3094d308d0034ce0c68c6cf857efab7d4 adds emulator wallpaper test 52583427291 job 162706000814. Capture only real device output. No submission yet.
 - Compliance pack reports 18+ audience, no ad SDK, no access requirements. Direct Data Safety upload needs a current Play-exported CSV. Confirm Console declarations and existing listing artwork. No new feature graphic uploaded.
+
+- Publisher mobile test 52576578270 job 162682235098 (recovery-mobile-test) used Gradle 9.9.3 from /home/runner/work/publisher/publisher/source without settings and exited 1. The checked-in apps/android/gradlew is the branch's preferred entry, and the default runner uses the tested root launcher.
+- iOS simulator 162702012000 failed exit 65 at NurScreenWidget.swift:6 after passing the decimal literals. Widget.body must return some WidgetConfiguration. Keep WidgetBundle.body returning some Widget. Added iOS 17 widget container background.
