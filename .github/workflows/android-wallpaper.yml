@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/android-wallpaper.yml']
+    paths: ['scripts/android-wallpaper.sh', '.github/workflows/android-wallpaper.yml']
 permissions:
   contents: read
 env:
