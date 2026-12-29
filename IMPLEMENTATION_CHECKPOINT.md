@@ -66,3 +66,10 @@ Updated: 2026-12-29
 ## Exact continuation
 
 Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038767` for the Android rebuild. Do not create a new release. Inspect job `1908` and the deployment run `52407954421` while they execute. Preserve Publisher, TaskService, SadiQ and active Caddy routes. Never expose SSH credentials in chat or commits.
+
+
+## Publisher deployment and release orchestration — 2026-12-29
+
+- Publisher deployment workflow run `52507022003` completed successfully from commit `a11ec4842d2d0814ea0be4c754a6e4236859a625`. The new iOS signing provisioning code is deployed through the existing protected Publisher infrastructure.
+- Publisher release orchestration run `52507021908` is still in progress. Its final Apple/Google outcomes must be recorded when available.
+- The next long-running operation is an iOS build retry on existing release `99`, after confirming the release source uses implementation revision `a894d47571f3f0be080e8b4c800ab788e0038767`.
