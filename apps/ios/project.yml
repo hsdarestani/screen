@@ -11,6 +11,7 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: sbs.smarbiz.nurscreen
       DEVELOPMENT_TEAM: 884MVA2MD5
+      GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_CFBundleDisplayName: NūrScreen
       INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "NūrScreen benötigt Zugriff, um dein persönliches Wallpaper-Bild in Fotos zu speichern."
       SWIFT_VERSION: 5.0
