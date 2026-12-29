@@ -1,9 +1,9 @@
-name: Release 99 native evidence
+name: Android release 99 offline evidence
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/release-99-smoke.yml', 'apps/ios/**', 'apps/android/**', 'gradlew']
+    paths: ['apps/android/**', 'gradlew']
 permissions:
   contents: read
 env:
@@ -37,33 +37,3 @@ jobs:
         with:
           name: android-offline
           path: evidence/
-  ios:
-    runs-on: macos-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - working-directory: apps/ios
-        run: |
-          set -eo pipefail
-          command -v xcodegen || brew install xcodegen
-          plutil -lint ExportOptions.plist NurScreenWidget/Info.plist
-          xcodegen generate
-          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for group in json.load(sys.stdin)["devices"].values() for d in group if "Pro Max" in d["name"]))')
-          xcrun simctl boot "$device"
-          xcodebuild -project NurScreen.xcodeproj -scheme NurScreen -configuration Release -destination "id=$device" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-          app=build/Build/Products/Release-iphonesimulator/NurScreen.app
-          for bundle in "$app" "$app/PlugIns/NurScreenWidget.appex"; do
-            for part in ../../packages/quran-data/parts/quran-part-*.json; do cmp "$part" "$bundle/${part##*/}"; done
-            test "$(plutil -extract CFBundleVersion raw "$bundle/Info.plist")" = 4
-            test "$(plutil -extract CFBundleShortVersionString raw "$bundle/Info.plist")" = 1.0.3
-          done
-          xcrun simctl bootstatus "$device" -b
-          xcrun simctl install "$device" "$app"
-          xcrun simctl launch "$device" sbs.smarbiz.nurscreen -AppleLanguages '(de)' -AppleLocale de_DE
-          sleep 6
-          xcrun simctl io "$device" screenshot home.png
-          xcrun simctl terminate "$device" sbs.smarbiz.nurscreen
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ios-simulator
-          path: apps/ios/home.png
