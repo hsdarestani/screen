@@ -81,3 +81,11 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - Publisher iOS build job `1914` was queued from release 99 after deployment run `52507022003` succeeded. The build is configured to provision and sign both `sbs.smarbiz.nurscreen` and `sbs.smarbiz.nurscreen.widget` through the new Publisher signing bundle endpoint.
 - Job URL: `https://publisher.smarbiz.sbs/apps/jobs/1914/`.
 - This job is the current long-running operation. Its final artifact and signing output must be verified before upload or submission.
+
+
+## iOS build 1914 signing failure — 2026-12-29
+
+- Cloud Mac workflow run `52508350811` (job `162447475876`) reached Publisher and claimed build job `1914` successfully.
+- The build stopped during Apple signing provisioning before compilation. Apple API returned HTTP 409 `ENTITY_ERROR.ATTRIBUTE.INVALID` because the generated WidgetKit profile name contained the Unicode title `NūrScreen Widget`.
+- No IPA was produced. The signing service needs an ASCII-safe deterministic WidgetKit profile name, then Publisher must be redeployed before the next retry.
+- Run URL: `https://github.com/hsdarestani/publisher/actions/runs/52508350811`.
