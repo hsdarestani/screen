@@ -17,7 +17,11 @@ targets:
       - path: ../../packages/quran-data/parts
         buildPhase: resources
     info:
+      path: NurScreen/Info.plist
       properties:
+        CFBundleDisplayName: NūrScreen
+        NSPhotoLibraryAddUsageDescription: "NūrScreen benötigt Zugriff, um dein persönliches Wallpaper-Bild in Fotos zu speichern."
+        UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
@@ -30,11 +34,8 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: sbs.smarbiz.nurscreen
-      GENERATE_INFOPLIST_FILE: YES
+      GENERATE_INFOPLIST_FILE: NO
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      INFOPLIST_KEY_UILaunchScreen_Generation: YES
-      INFOPLIST_KEY_CFBundleDisplayName: NūrScreen
-      INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "NūrScreen benötigt Zugriff, um dein persönliches Wallpaper-Bild in Fotos zu speichern."
       SWIFT_VERSION: 5.0
     dependencies: [{target: NurScreenWidget}]
   NurScreenWidget:
