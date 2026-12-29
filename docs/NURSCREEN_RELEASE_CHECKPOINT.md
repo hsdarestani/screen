@@ -7,3 +7,10 @@
 - Publisher deployment 52575876144 succeeded on 41beb86c4f8e92766fc1f9a02ae777e77566dd40. Live homepage rendered bilingual 37:176 and privacy, support, licenses opened. No deployment or infrastructure changes.
 - Last documented iOS job 1920 failed compiling NurScreenWidget.swift:8 and had no archive/ExportOptions. Check latest job before retry. Recovered 680a1e255d2f58ff262a0b4ff14c616598e9df76 and b27baa6945f046605a61178608175758ba251b34 from recovery-ios-fix. Checks 52573629177 passed but did not compile Swift.
 - Prior de-DE listing icons recorded. Compliance run 1, screenshots and both submission statuses require Publisher verification.
+
+## Authenticated verification
+
+- Publisher 1921 succeeded, attached app-release.aab 8,829,598 bytes SHA-256 14c1592f9ef902e40264d76d588035548bfbcc6bb0aa898f923e9f8c5d96cf1a. Downloaded ZIP passed CRC. CMS signature and manifest plus 1,118 entry digests verified. Certificate SHA-256 4D:A8:ED:07:94:0A:09:9D:CF:BD:58:69:EE:95:FB:98:05:51:DE:52:83:EB:E8:F3:33:8E:C7:C9:15:BF:F5:8A. Package sbs.smarbiz.nurscreen 1.0.3 (4). All 13 parts 00–12 identical to source, 6,236 verses. Keep this bundle.
+- Release source field f19be9660cb0e14aee600b3c58ecd624719b86e2 is stale. Android command pins 7fd0809cf4c83b9eb2cb78aea1aa0602270d90b6. Compliance run 1 succeeded without unresolved questions. Generation alone does not establish store acceptance. 15 checks passed, two screenshot warnings, iOS build missing.
+- 1920 confirmed latest failed iOS job. 5026965e180b1718c6eb4948d77d2d90a4bcab4b fixes remaining opacity literals, statement separator and sheet placement, includes both corpus targets, icon and version metadata. Use manual export with installed profiles for team 884MVA2MD5.
+- 0bb149ce90cf1fe86c18cbd5f54d4f9b5e9f06a2 native evidence run 52582280707, Android job 162702011556 passed, artifact 18168799355. Pixel 8 API 35 airplane mode cold launch and reopen, 37:176 in German and Arabic. Screenshot shows literal backslash-n in heading. Widget button has empty handler. No second distinct phone screen confirmed. iOS simulator job 162702012000 queued.
