@@ -14,3 +14,9 @@
 - Release source field f19be9660cb0e14aee600b3c58ecd624719b86e2 is stale. Android command pins 7fd0809cf4c83b9eb2cb78aea1aa0602270d90b6. Compliance run 1 succeeded without unresolved questions. Generation alone does not establish store acceptance. 15 checks passed, two screenshot warnings, iOS build missing.
 - 1920 confirmed latest failed iOS job. 5026965e180b1718c6eb4948d77d2d90a4bcab4b fixes remaining opacity literals, statement separator and sheet placement, includes both corpus targets, icon and version metadata. Use manual export with installed profiles for team 884MVA2MD5.
 - 0bb149ce90cf1fe86c18cbd5f54d4f9b5e9f06a2 native evidence run 52582280707, Android job 162702011556 passed, artifact 18168799355. Pixel 8 API 35 airplane mode cold launch and reopen, 37:176 in German and Arabic. Screenshot shows literal backslash-n in heading. Widget button has empty handler. No second distinct phone screen confirmed. iOS simulator job 162702012000 queued.
+
+## Signed job and store gates
+
+- dee18a0d4826b49a7ecbc9e58d81358a405c5078 adds manual ExportOptions, profile mapping and archive checks. Publisher app 7 iOS command pins this SHA and reapplies Publisher's signing hook after checkout. Job 1922 queued on release 99, Cloud Mac 52583420579 job 162705989885. IPA glob apps/ios/build/export/*.ipa. No Android rebuild.
+- 8b76efd3094d308d0034ce0c68c6cf857efab7d4 adds emulator wallpaper test 52583427291 job 162706000814. Capture only real device output. No submission yet.
+- Compliance pack reports 18+ audience, no ad SDK, no access requirements. Direct Data Safety upload needs a current Play-exported CSV. Confirm Console declarations and existing listing artwork. No new feature graphic uploaded.
