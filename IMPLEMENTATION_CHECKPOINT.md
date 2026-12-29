@@ -132,3 +132,11 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - The connected Apple account exposes Team ID `884MVA2MD5`. The durable source fix adds `DEVELOPMENT_TEAM: 884MVA2MD5` to both targets in `apps/ios/project.yml`.
 - Source fix commit: `3d642f7fdb41b3fccb9bc7df320890820545951e`.
 - The next iOS build must use source revision `3d642f7fdb41b3fccb9bc7df320890820545951e` on existing release `99`. Do not create a new release.
+
+
+## iOS build retry 1917 launched — 2026-12-29
+
+- Release 99 source was updated to `3d642f7fdb41b3fccb9bc7df320890820545951e`, which adds Apple Team ID `884MVA2MD5` to both the NurScreen and NurScreenWidget XcodeGen targets.
+- Publisher job `1917` was queued from the existing release 99 without creating a duplicate release. Job URL: `https://publisher.smarbiz.sbs/apps/jobs/1917/`.
+- The automatic Cloud Mac workflow is running as GitHub Actions run `52528959473` (job `162517169313`, run `3440`, head SHA `461dfffd8c6123bdef93c59debc9cce574d4151c`). It claimed the job and is executing the macOS agent.
+- Current status at checkpoint time: Publisher job still running, no success or artifact claim yet. Monitor job 1917 and record the archive/IPA result before any Apple submission action.
