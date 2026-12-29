@@ -12,11 +12,11 @@ if (publisherKeyPropertiesFile.isFile) {
 
 android {
  namespace="sbs.smarbiz.nurscreen"
- compileSdk=35
+ compileSdk=36
  defaultConfig {
    applicationId="sbs.smarbiz.nurscreen"
    minSdk=26
-   targetSdk=35
+   targetSdk=36
    versionCode=(System.getenv("APP_BUILD_NUMBER") ?: "1").toInt()
    versionName=System.getenv("APP_VERSION_NAME") ?: "0.1.0"
  }
