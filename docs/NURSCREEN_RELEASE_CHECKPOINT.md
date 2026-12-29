@@ -140,3 +140,13 @@
 - Apple screenshot/metadata is the remaining technical blocker. Existing Publisher assets include only the iOS app icon; there are no iOS screenshot assets. The first simulator capture workflow `52608212109` reached the screenshot capture step but hung, then was cancelled. A bounded capture retry was prepared; its subsequent push-triggered workflow runs did not create jobs. A separate verified Mac workflow is now running syntax validation for the screenshot workflow before further changes.
 - No App Store review submission was attempted. Do not submit until the genuine iPhone/iPad screenshots, German store metadata, canonical privacy-policy URL, content-rights declaration, and build attachment are all verified. App privacy questionnaire values are not currently exposed by the read-only App Store Connect audit; do not invent them.
 - No new Publisher application or release was created; app ID remains `7`, release ID remains `99`.
+
+
+## 2026-12-29 21:02 UTC — screenshot workflow parser defect isolated and corrected
+
+- The App Store screenshot workflow initially produced push runs with no jobs because a German multiline Python triple-quoted description escaped the YAML `run: |` block at line 251. This was diagnosed by a Ruby/Psych syntax check on the dedicated Mac runner.
+- Replaced the multiline literal with a Python list joined by newline characters. The workflow is now recognized under its intended name and has a real job.
+- Screenshot workflow run `52613105626`, runner job `162808158265`, has successfully installed pinned XcodeGen, generated the project, built the simulator app and selected iPhone/iPad simulator devices. It is currently executing the bounded screenshot capture step, with per-command timeouts and explicit progress logging.
+- The previous stalled simulator run `52608212109` was cancelled; it did not create or upload any screenshots.
+- Publisher Apple submission guard workflow is present at `.github/workflows/nurscreen-release-99-submit-apple.yml`; its first guard run `52613905919` correctly stopped before enqueue because the German App Store metadata and authentic screenshots had not yet been created. It did not submit or create a duplicate review.
+- Publisher store compliance now has evidence-based NūrScreen declarations: no non-exempt encryption (offline SwiftUI/WidgetKit/UIKit/Foundation/Photos app, no networking or crypto dependency) and third-party content used (licensed Tanzil Quran text and Bubenheim/Elyas German translation).
