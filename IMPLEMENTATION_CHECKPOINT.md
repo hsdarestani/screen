@@ -109,3 +109,11 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - After deployment run `52509094349` succeeded, release 99 was retried through Publisher. New iOS job `1915` is queued with the ASCII-safe Apple WidgetKit bundle name.
 - Job URL: `https://publisher.smarbiz.sbs/apps/jobs/1915/`.
 - Previous job `1914` remains recorded as the failed Apple API naming attempt. The current long-running operation is job 1915 and must be verified for both bundle profiles, signed IPA output and package identity.
+
+
+## iOS build 1915 toolchain failure and recovery — 2026-12-29
+
+- Cloud Mac workflow run `52509965467` (job `162452997325`) successfully claimed Publisher job `1915` and checked out implementation revision `a894d47571f3f0be080e8b4c800ab788e0038767`.
+- The build failed before Xcode compilation because the runner image did not include `xcodegen` (`/bin/sh: xcodegen: command not found`). No IPA was produced.
+- Publisher app build configuration was updated and saved to install `xcodegen` with Homebrew only when absent, then run the same XcodeGen, archive and export commands. Release 99, source commit and bundle identifiers remain unchanged.
+- The next operation is a new iOS build from release 99 using this fallback.
