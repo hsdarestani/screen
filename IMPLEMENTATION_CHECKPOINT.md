@@ -117,3 +117,10 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - The build failed before Xcode compilation because the runner image did not include `xcodegen` (`/bin/sh: xcodegen: command not found`). No IPA was produced.
 - Publisher app build configuration was updated and saved to install `xcodegen` with Homebrew only when absent, then run the same XcodeGen, archive and export commands. Release 99, source commit and bundle identifiers remain unchanged.
 - The next operation is a new iOS build from release 99 using this fallback.
+
+
+## iOS build retry 1916 started — 2026-12-29
+
+- Publisher job `1916` is queued for release 99 after saving the XcodeGen fallback. It still uses source revision `a894d47571f3f0be080e8b4c800ab788e0038767` and the two required iOS bundle identifiers.
+- Job URL: `https://publisher.smarbiz.sbs/apps/jobs/1916/`.
+- The current long-running operation is job 1916. Verify Cloud Mac execution, signed IPA output, both app and WidgetKit bundle IDs, and artifact metadata before store actions.
