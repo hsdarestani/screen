@@ -53,3 +53,38 @@
 - Added read-only Publisher audit workflow `nurscreen-release-99-audit.yml` in `hsdarestani/publisher`, commit `137eb7cadd744b3c9cbb7a3f44af0aea25f635d7`, workflow ID `473414939`. It is active and contains read-only audit steps for release 99, jobs 1923/1926, stored artifacts, Quran resources, Google Play track, App Store build processing and review submissions. No successful run was returned during this handover. Manually dispatch this workflow from GitHub Actions or use the authenticated Publisher admin session to run the same read-only audit.
 - No new Publisher application or release was created. No store upload or submission was initiated during this handover. Do not repeat Android build 1921 or iOS build 1923 absent an actual Publisher artifact failure.
 - Next: run the read-only Publisher audit; if Android 1926 is already submitted, record exact submission state and stop. If it failed, diagnose its exact failure before any correction. For iOS, verify Publisher job 1923 and its stored IPA, confirm Apple processing VALID and artifact metadata, then enqueue only the existing release 99 `submit_apple` action if no active submission already exists. Confirm Google and Apple review states independently.
+
+
+## 2026-12-29 — Release 99 audit-access repair and store rejection recovery
+
+### Publisher audit access
+
+- Exact failure in audit runs `52594342683` and `52594394317`: audit workflow used password-based `sshpass` with `PASS`, while the authorized production deployment uses the private-key helper `ops/taskservice/publisher-ssh.sh`. Server returned `Permission denied (publickey)`.
+- Repaired `hsdarestani/publisher/.github/workflows/nurscreen-release-99-audit.yml` to check out the Publisher repository and source the existing helper with `SSH_PRIVATE_KEY`, `SSH_KEY_PASSPHRASE`, `SSH_HOST_FINGERPRINT`, and `SSH_PORT`. Strict pinned ED25519 host verification remains enabled; password auth and `StrictHostKeyChecking=no` were removed.
+- Successful read-only audit runs: `52595752511`, `52596804476`, `52597916651`, `52598459160`. Latest audit runner job: `162757844874`. Official Bundletool 1.18.3 jar checksum verified before inspecting the existing AAB manifest.
+- The audit is restricted to the existing Publisher web container and reads only release 99, artifacts and store records. No credentials or private keys are printed.
+
+### Verified existing artifacts and actual store state
+
+- Publisher application `7`, release `99`, version `1.0.3`, build `4`; Android package `sbs.smarbiz.nurscreen`; iOS bundle `sbs.smarbiz.nurscreen`; widget bundle `sbs.smarbiz.nurscreen.widget`.
+- Android Build `182` from job `1921`: AAB size `8,829,598` bytes; SHA-256 `14c1592f9ef902e40264d76d588035548bfbcc6bb0aa898f923e9f8c5d96cf1a`; stored checksum matches; all 13 files `quran-part-00.json` through `quran-part-12.json` are present. Bundletool reads package `sbs.smarbiz.nurscreen`, min SDK 26, target SDK 35. The Google Play API upload/validate job `1926` failed with HTTP 403 `Target SDK of artifact is too low: 4.`; no Google Play bundle version code, track release or Publisher Submission was committed.
+- iOS Build `183` from job `1923`: `NurScreen.ipa`, size `1,681,116` bytes; SHA-256 `43de30868b1bba9ddb0e4ad8ddd309a4da2ffa037bd2db54805f20688720f0dd`; stored checksum matches. Main and widget bundle IDs, version `1.0.3`, build `4`, provisioning profiles and signature resource files verified. The 13 Quran parts are present in both the app and widget bundles.
+- Apple upload job `1927` failed with ITMS-90474: no supported interface orientations were specified in the app bundle. App Store Connect app ID `6853344539`; existing editable version record is `1.0` in `PREPARE_FOR_SUBMISSION`; no build `4`, review submission or Publisher Submission exists yet.
+- Google Play internal and production tracks have no release entries; bundles list is empty. No duplicate store submission exists.
+- Publisher assets currently include the German Android feature graphic, Android icon, two authentic Android screenshots and iOS icon. App Store Connect has no screenshot sets yet. Publisher de-DE localization text exists, while the existing App Store version localization currently lacks description, keywords, what's-new and screenshots.
+- App Store Connect age-rating declaration exists and has attributes. App-level content-rights declaration is currently null. Repository `packages/quran-data/LICENSES.md` documents third-party Tanzil Uthmani Quran text (CC BY 3.0 with Tanzil terms) and the Bubenheim/Elyas German translation via QuranEnc; use the accurate `USES_THIRD_PARTY_CONTENT` declaration rather than inventing a declaration.
+- Publisher privacy URL is `https://quran.smarbiz.sbs/privacy` and support URL is `https://quran.smarbiz.sbs/support`; both routes exist in `apps/web/src/server.mjs`. The same server also serves `/privacy-policy` and `/privacy-policy/`. Do not redeploy the website.
+
+### Minimal source corrections and new build jobs
+
+- Source commit `bc8cb8823e5d2c990ffd3be5c10f1f68361004fa`:
+  - Android compile/target SDK raised from 35 to 36; AGP `8.10.0`, Kotlin/Compose plugins `2.2.10`, Gradle wrapper `8.11.1` with official distribution SHA-256 `f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6`.
+  - Build command uses the wrapper, installs Android 36 platform if needed, verifies AAB signature, all 13 Quran files, package/version/build and target SDK 36 with Bundletool before Publisher accepts the artifact.
+  - iOS XcodeGen spec declares all four orientations for the app and iPad; IPA build command verifies orientations, app/widget IDs and version/build.
+- Publisher recovery workflow commit `450a243cdc5f6d0c7c912f6de34a24aac40dc1f3`, run `52599134688`, successfully updated only app 7 / release 99 build configuration and queued:
+  - Android job `1930`, Build `186`, source commit above, Linux runner.
+  - iOS job `1931`, Build `187`, source commit above, Mac runner.
+- Original verified artifacts Build `182` and Build `183` were preserved; no new application or release was created.
+- Cloud runner workflows: Linux run `52599220793` (job `162760479282`); Mac run `52599224076` (job `162760489734`). Both were still executing when this checkpoint was written.
+- Do not submit Android or Apple until the new artifacts are independently inspected and store metadata/screenshots are ready. Capture genuine iOS Simulator screenshots for App Store Connect; do not generate or fabricate store screenshots. Fill App Store de-DE metadata from the existing Publisher localization. Apply the evidence-backed third-party content-rights declaration. Then verify no active review submission before enqueueing one submission job per platform.
+- Owner-confirmed Google Play Data Safety and audience declarations remain completed in Play Console. Publisher's Data Safety CSV field is empty; do not reset or replace the owner-entered declarations.
