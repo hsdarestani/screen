@@ -102,3 +102,10 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 
 - Publisher deployment run `52509094349` completed successfully from commit `bc1d14eb5aedb66f8e85bda89e443d0efd4b937c`, including the ASCII-safe WidgetKit bundle display name.
 - The next operation is retrying existing iOS build job `1914` from release 99. No new release or duplicate Apple registration will be created.
+
+
+## iOS build retry 1915 started — 2026-12-29
+
+- After deployment run `52509094349` succeeded, release 99 was retried through Publisher. New iOS job `1915` is queued with the ASCII-safe Apple WidgetKit bundle name.
+- Job URL: `https://publisher.smarbiz.sbs/apps/jobs/1915/`.
+- Previous job `1914` remains recorded as the failed Apple API naming attempt. The current long-running operation is job 1915 and must be verified for both bundle profiles, signed IPA output and package identity.
