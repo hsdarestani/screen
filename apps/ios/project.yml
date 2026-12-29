@@ -19,6 +19,14 @@ targets:
     info:
       path: NurScreen/Info.plist
       properties:
+        CFBundleIdentifier: "$(PRODUCT_BUNDLE_IDENTIFIER)"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleExecutable: "$(EXECUTABLE_NAME)"
+        CFBundleName: "$(PRODUCT_NAME)"
+        CFBundlePackageType: "$(PRODUCT_BUNDLE_PACKAGE_TYPE)"
+        CFBundleInfoDictionaryVersion: "6.0"
+        LSRequiresIPhoneOS: true
         CFBundleDisplayName: NūrScreen
         NSPhotoLibraryAddUsageDescription: "NūrScreen benötigt Zugriff, um dein persönliches Wallpaper-Bild in Fotos zu speichern."
         UILaunchScreen: {}
