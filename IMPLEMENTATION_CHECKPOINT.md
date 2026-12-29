@@ -89,3 +89,10 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - The build stopped during Apple signing provisioning before compilation. Apple API returned HTTP 409 `ENTITY_ERROR.ATTRIBUTE.INVALID` because the generated WidgetKit profile name contained the Unicode title `NūrScreen Widget`.
 - No IPA was produced. The signing service needs an ASCII-safe deterministic WidgetKit profile name, then Publisher must be redeployed before the next retry.
 - Run URL: `https://github.com/hsdarestani/publisher/actions/runs/52508350811`.
+
+
+## Apple API naming fix — 2026-12-29
+
+- Publisher commit `bc1d14eb5aedb66f8e85bda89e443d0efd4b937c` changes the WidgetKit Apple Bundle ID display name from the Unicode app title to the ASCII-safe slug-based name `nurscreen Widget`.
+- This addresses the exact Apple 409 from run `52508350811`. The existing main app bundle identifier and release 99 are unchanged.
+- The Publisher deployment workflow triggered by this commit must complete successfully before retrying iOS job 1914.
