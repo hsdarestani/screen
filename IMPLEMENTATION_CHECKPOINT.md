@@ -32,6 +32,11 @@ Updated: 2026-12-29
 - German localization `de-DE` is present. Current release readiness has 13 passed, 2 warnings and 3 errors. Remaining errors include missing icons, screenshots and successful iOS build.
 - Android build config remains `cd apps/android && gradle bundleRelease` with artifact glob `apps/android/app/build/outputs/bundle/release/*.aab`.
 
+## Recovery update — 2026-12-29
+
+- Android job 1909 is verified successful from implementation revision `a894d47571f3f0be080e8b4c800ab788e0038767`. Publisher's execution log shows the exact checkout, Gradle `signReleaseBundle`, package `sbs.smarbiz.nurscreen`, and signed AAB upload. The `jarsigner` warnings are container/JarInputStream warnings for Android App Bundle entries. Publisher reports the AAB as a signed artifact and stores the upload certificate fingerprint `4D:A8:ED:07:94:0A:09:9D:CF:BD:58:69:EE:95:FB:98:05:51:DE:52:83:EB:E8:F3:33:8E:C7:C9:15:BF:F5:8A`.
+- iOS job 1908 remains failed before compilation with `ios_signing_not_configured`. The next operation is a Publisher-side idempotent provisioning fix for the app and WidgetKit bundle identifiers, followed by a new iOS build attempt on release 99.
+
 ## Verification
 
 - `npm test` passes 4 tests.
