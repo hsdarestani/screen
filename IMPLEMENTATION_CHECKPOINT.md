@@ -96,3 +96,9 @@ Keep release `99` and use source revision `a894d47571f3f0be080e8b4c800ab788e0038
 - Publisher commit `bc1d14eb5aedb66f8e85bda89e443d0efd4b937c` changes the WidgetKit Apple Bundle ID display name from the Unicode app title to the ASCII-safe slug-based name `nurscreen Widget`.
 - This addresses the exact Apple 409 from run `52508350811`. The existing main app bundle identifier and release 99 are unchanged.
 - The Publisher deployment workflow triggered by this commit must complete successfully before retrying iOS job 1914.
+
+
+## Publisher ASCII naming deployment — 2026-12-29
+
+- Publisher deployment run `52509094349` completed successfully from commit `bc1d14eb5aedb66f8e85bda89e443d0efd4b937c`, including the ASCII-safe WidgetKit bundle display name.
+- The next operation is retrying existing iOS build job `1914` from release 99. No new release or duplicate Apple registration will be created.
