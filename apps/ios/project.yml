@@ -10,6 +10,7 @@ targets:
     sources: [NurScreen]
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: sbs.smarbiz.nurscreen
+      DEVELOPMENT_TEAM: 884MVA2MD5
       INFOPLIST_KEY_CFBundleDisplayName: NūrScreen
       INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "NūrScreen benötigt Zugriff, um dein persönliches Wallpaper-Bild in Fotos zu speichern."
       SWIFT_VERSION: 5.0
@@ -21,5 +22,6 @@ targets:
     resources: [../../packages/quran-data/parts]
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: sbs.smarbiz.nurscreen.widget
+      DEVELOPMENT_TEAM: 884MVA2MD5
       INFOPLIST_FILE: NurScreenWidget/Info.plist
       SWIFT_VERSION: 5.0
