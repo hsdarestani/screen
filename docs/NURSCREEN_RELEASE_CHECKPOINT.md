@@ -35,3 +35,9 @@
 
 - Publisher 1922 failed exit 65 despite the Cloud Mac workflow returning success. Full log job 162705989885 confirms NurScreenWidget.swift:6:8 protocol conformance and :6:249 wrong return type. No IPA.
 - Only after this failure, started Publisher 1923 with corrected 6e57933d7fe8ed9654be009bd89fb10fb735cf08 on release 99. Cloud Mac 52585610523 job 162713589823. Verify Publisher result and artifact separately from agent exit.
+
+## Privacy URL and Google retry
+
+- Owner confirmed Android declarations completed. Entered URL https://quran.smarbiz.sbs/privacy-policy originally returned HTTP 404. 88d709d3c9782f893ef30396c9e4fd3eaca4084e serves existing /privacy content at both slash variants. Three web tests passed. Publisher 0837b0a3263fb07db67e094f917553264bc9ec2a workflow 52588062702 job 162722029809 passed. Only NūrScreen web service updated, no shared Caddy changes. Public page verified, same HTML, health 6,236 verses.
+- Google upload and submit job 1926 started on release 99. Await final commit and review status.
+- GitHub cancelled queued simulator jobs 162705597321 and 162708498890 without running them. ab19285689fd5579e28e24c04c93d4aad402e193 separates workflow triggers and uses available Intel Mac. Run 52587070734 job 162718605187.
