@@ -192,3 +192,17 @@
 - Confirm Publisher job 1944 results in a real Apple review submission item and record the actual submission ID/state. Do not equate the successful GitHub preflight or queued Publisher job with submission.
 - Recheck public homepage and /privacy-policy over HTTPS.
 - Update this checkpoint again with the final Apple receipt/state and the final public-site checks. Do not wait for external review decisions after both store submissions have been accepted.
+
+## 2026-12-30 — final Apple gate audit and owner-only blockers
+
+- Latest read-only Publisher audit run 52698486848 succeeded. Public checks in the same run verified homepage HTTP 200 and privacy-policy HTTP 200 with expected NūrScreen/Datenschutz content.
+- Apple submission attempt: Publisher job 1944 failed after reaching Apple's final review-submission validation. No App Store review item was added; the existing reusable review draft a323425a-2462-4047-bf4c-66da16a67338 remains READY_FOR_REVIEW with zero items. Do not create a duplicate draft.
+- The failed job's exact Apple blockers were:
+  1. STATE_ERROR.SCREENSHOT_REQUIRED.IPAD_13_PROFILE — Apple requires a 13-inch iPad screenshot. The current 11-inch screenshot (asset 29, 1640×2360, APP_IPAD_PRO_3GEN_11) remains COMPLETE but does not satisfy this profile. Do not alter or regenerate existing iPhone/iPad 11-inch screenshots. A separate genuine 13-inch simulator screenshot is needed.
+  2. Missing appStoreVersion copyright attribute. Owner must provide the exact copyright text; do not infer legal ownership.
+  3. STATE_ERROR.APP_DATA_USAGES_REQUIRED — App Privacy data-handling answers have not been published in App Store Connect. Apple's App Store Connect Help requires an Account Holder/Admin/App Manager to complete and publish App Privacy responses in the App Privacy UI. Source inspection shows the iOS app is offline-only, with no network/analytics/third-party SDK or account/chat features; the likely accurate declaration is "No, we do not collect data from this app", but the owner must verify and publish it.
+  4. STATE_ERROR.APP_PRICING_REQUIRED — no App Store price schedule exists. Owner must choose Free or a paid price tier; do not choose a commercial price without approval.
+- The missing primary category was resolved separately: workflow 52699401712 succeeded and App Store Connect read-back confirmed primary category REFERENCE for app info 059b7d97-8378-452a-b068-b7e0bc67387e. This is appropriate for the offline Quran verse/reference app.
+- Apple metadata now verified: version 1.0.3 record 1544f681-67d6-4781-92ae-17145712cf32, attached Build 190 VALID; both existing screenshot deliveries COMPLETE; German metadata, privacy policy, third-party content rights, export compliance, age rating and approved review contact are present.
+- Android production promotion remains accepted: Google Play commit 11998980825944330693, Build 188/versionCode 4, production track draft, manual_review_required=false. Internal track and Submission 130 remain unchanged. Production is not yet publicly rolled out.
+- No new IPA/AAB build or upload occurred. No screenshot was regenerated. The remaining Apple requirements are owner-only decisions/actions listed above. Once supplied, reuse the existing READY_FOR_REVIEW draft and existing Build 190; do not rebuild or duplicate the review submission.
