@@ -214,3 +214,9 @@
 - Publisher commit 98f254bf1c219fde33841f3ce140b13029f80020 removes pricing/copyright operations from the placement workflow and pins the recovered screenshot digest, existing app/version/localization, and IPAD_13_PROFILE. No simulator rerun. Actual placement receipt pending.
 - Apple documentation confirms v1 appPriceSchedules/{id}/manualPrices and automaticPrices; shared client prefixes /v1, so a literal /v3/... path would be invalid. Investigate using the documented price schedule include response, no blind price schedule replacement.
 - App Privacy requires authenticated App Store Connect UI; no browser-control tool is exposed in this chat. Publication remains unverified. Keep existing review draft a323425a-2462-4047-bf4c-66da16a67338 and signed Build 190. Google production edit receipt 11998980825944330693 remains the last documented proof; do not duplicate.
+
+### 13-inch placement completed
+
+- Isolated placement run 52708174981 reached placement state ACTIVE and failed only because the local assertion did not recognize ACTIVE. Verification-only commit 3f99153609242dcb1f4a924d2f9a08f0120dc86e refused new upload/placement and run 52708420490 succeeded.
+- Actual Apple screenshot asset e2800019-87db-8d1b-803d-1367a005e5f1, state PREPARE_FOR_SUBMISSION; placement e5400019-87db-8d1b-8f3b-9c599f6d0ed5, ACTIVE, group IPAD_13_PROFILE; spec 19e742ba-9d8e-578f-a476-27b6bc58f6e0; Publisher asset 30. Exact 2048×2732 screenshot digest verified. No repeat upload in verification run.
+- Independent free-pricing workflow commit 553c4a683f7ce94ed543938568ed833beec064de, run 52708563740. Uses official price-schedule and app price-point endpoints and refuses to overwrite an unverified existing nonzero schedule. Pricing result pending.
