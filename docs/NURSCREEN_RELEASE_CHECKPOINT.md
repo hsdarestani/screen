@@ -165,3 +165,30 @@
 - The cancelled Intel screenshot run `52613105626` was slow, not stalled at the iPhone stage: logs show iPhone 17 Pro Max booted, the app installed/launched, and an authentic iPhone screenshot was captured. The workflow was cancelled after it began booting iPad Air 13-inch (M4); that screenshot was not completed and neither image was transferred to Publisher.
 - The next retry uses iPhone 15 Pro Max and iPad A16/11-inch devices, but first-boot on the earlier iPhone took about 6–7 minutes. Therefore the boot timeout was raised from 300 to 600 seconds and job timeout to 60 minutes to allow both authentic captures to complete.
 - New retry run `52616499188` replaces `52616236156`; only the new run should continue.
+
+## 2026-12-30 — final store submission recovery
+
+### Verified artifacts and Apple metadata
+
+- Preserve the existing signed iOS Build 190; do not rebuild. App Store Connect build ID 475efe6e-8bd5-464f-a533-c5a66464c41d, processing VALID, version 1.0.3 / build 4, IPA SHA-256 d36fa47410b1527cce071979843eb4157b6d09bf0f3ed4b233c31c212a97a024.
+- App Store Connect app 6853344539, version 1.0.3, version record 1544f681-67d6-4781-92ae-17145712cf32, last verified state PREPARE_FOR_SUBMISSION, with Build 190 attached.
+- Preserve the existing screenshots; no regeneration occurred. iPhone set APP_IPHONE_67 contains screenshot ID 17c00019-87db-8d1b-803b-655c55dd2ccb, delivery COMPLETE, no errors. iPad set APP_IPAD_PRO_3GEN_11 contains screenshot ID 5e400019-87db-8d1b-800f-0f283a199dca, delivery COMPLETE, no errors. Publisher asset IDs remain iPhone 28, iPad 29.
+- de-DE metadata and privacy policy URL https://quran.smarbiz.sbs/privacy-policy are saved. App content-rights declaration is USES_THIRD_PARTY_CONTENT.
+- Owner approved reuse of the same A+ Solution GmbH App Review contact used by its other apps. Publisher apps/publisher/review_contacts.py now maps that approved contact to nurscreen; App Store review-detail record 104c5829-ddc6-4df5-b4df-0810faa4de72 confirms first name, last name, phone and email are present. No demo login is required.
+- Apple age-rating declaration 059b7d97-8378-452a-b068-b7e0bc67387e is now complete. App-derived answers declare no UGC, social, chat, advertising, shared location, unrestricted browser, medical, sexual or gambling features; infrequent references/themes for war/conflict, fear/punishment, alcohol and weapons, and infrequent realistic violence; no graphic/sadistic violence. Apple normalizes submitted INFREQUENT values to INFREQUENT_OR_MILD in its read response. The app corpus and native UI were inspected before these answers were set.
+- A failed earlier submit job 1942 created empty Apple review draft a323425a-2462-4047-bf4c-66da16a67338 in READY_FOR_REVIEW with no items; it is reusable and must not be duplicated.
+- Latest guarded Apple submission workflow run 52698162335 passed preflight and enqueued Publisher job 1944 for existing Build 190 / release 99. At this checkpoint the job was queued; this is not yet proof of official App Review submission. Verify the actual review-submission item and Apple state after job 1944 completes.
+
+### Google Play production promotion
+
+- Preserve the existing Android Build 188, version code 4, SHA-256 52c632fd105f505c979811f26746f2823fd710a11c4abd4763c0766be87b4e75, source commit 64440921eea041257815301aa8af4c0c3dc828c6; no AAB rebuild or re-upload occurred.
+- Publisher Android Submission 130 remains intact on internal testing. Google Play read-back confirms internal track release 1.0.3, version code 4, status completed.
+- Guarded production promotion workflow run 52697865701 succeeded. It reused Build 188, verified all 13 Quran parts and the exact internal version code, then committed the same version code 4 to the Google Play production track as a draft.
+- Google Play edit commit receipt: 11998980825944330693. Validation and commit succeeded with manual_review_required=false; the changes were sent for review. A subsequent read-only audit 52697941598 confirmed production track contains version 1.0.3, version code 4, status draft. This is not a public rollout; wait for Google's review and then the normal rollout decision.
+- Google track list contains alpha, beta, internal, and production; alpha and beta currently have no testers configured. The connected Publisher account record does not expose whether the Play developer account is personal/organization or its creation date. No production-access/closed-testing rejection was returned by the production API commit; if Google later presents a production-access gate in Console, record its exact wording before changing tracks or inviting testers.
+
+### Remaining verification at checkpoint time
+
+- Confirm Publisher job 1944 results in a real Apple review submission item and record the actual submission ID/state. Do not equate the successful GitHub preflight or queued Publisher job with submission.
+- Recheck public homepage and /privacy-policy over HTTPS.
+- Update this checkpoint again with the final Apple receipt/state and the final public-site checks. Do not wait for external review decisions after both store submissions have been accepted.
